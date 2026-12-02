@@ -5,7 +5,6 @@ on:
   push:
     branches:
       - main
-      - master
 
 jobs:
   build:
@@ -25,8 +24,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: 4. Instalar dependencias do Capacitor
-        run: npm install
+      - name: 4. Preparar projeto Capacitor com o app
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/local-notifications
+          npx cap init "Rotina Leve" com.rotinaleve.microtarefas --web-dir=www
 
       - name: 5. Criar projeto Android nativo e adicionar permissoes
         run: |
@@ -181,5 +185,5 @@ jobs:
       - name: 7. Publicar o APK gerado
         uses: actions/upload-artifact@v4
         with:
-          name: rotina-leve-apk
+          name: RotinaLeve_APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
