@@ -1,137 +1,185 @@
 name: Gerar APK Rotina Leve
-​on:
-push:
-branches: [ main, master ]
-workflow_dispatch:
-​jobs:
-build-android:
-runs-on: ubuntu-latest
-​steps:
-- name: 1. Baixar arquivos do repositório
-uses: actions/checkout@v4
-​- name: 2. Configurar Node.js
-uses: actions/setup-node@v4
-with:
-node-version: '20'
-​- name: 3. Configurar Java 17
-uses: actions/setup-java@v4
-with:
-distribution: 'temurin'
-java-version: '17'
-​- name: 4. Instalar dependências do Capacitor
-run: npm install
-​- name: 5. Configurar projeto Android, permissões e atalho
-run: |
-npx cap add android
-npx cap sync android
-python3 - << 'PY'
-import os, glob
-​manifest_path = "android/app/src/main/AndroidManifest.xml"
-with open(manifest_path, "r") as f:
-manifest = f.read()
-​if "xmlns:tools" not in manifest:
-manifest = manifest.replace('xmlns:android="http://schemas.android.com/apk/res/android"', 'xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"')
-​perms = """<uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-<uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
-<uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />"""
-​manifest = manifest.replace('<uses-permission android:name="android.permission.INTERNET" />', perms)
-manifest = manifest.replace('</activity>', '    <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />\n        </activity>')
-​with open(manifest_path, "w") as f:
-f.write(manifest)
-​os.makedirs("android/app/src/main/res/xml", exist_ok=True)
-with open("android/app/src/main/res/xml/shortcuts.xml", "w") as f:
-f.write('''<?xml version="1.0" encoding="utf-8"?>
-<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
-<shortcut
-android:shortcutId="quick_note_shortcut"
-android:enabled="true"
-android:icon="@mipmap/ic_launcher"
-android:shortcutShortLabel="@string/shortcut_note_short"
-android:shortcutLongLabel="@string/shortcut_note_long">
-<intent
-android:action="android.intent.action.VIEW"
-android:targetPackage="com.rotinaleve.microtarefas"
-android:targetClass="com.rotinaleve.microtarefas.MainActivity">
-<extra android:name="open_tab" android:value="notas" />
-</intent>
-</shortcut>
-</shortcuts>''')
-​strings_path = "android/app/src/main/res/values/strings.xml"
-with open(strings_path, "r") as f:
-strings_xml = f.read()
-strings_xml = strings_xml.replace('</resources>', '    <string name="shortcut_note_short">Nova Nota</string>\n    <string name="shortcut_note_long">Anotacao livre sem distracoes</string>\n</resources>')
-with open(strings_path, "w") as f:
-f.write(strings_xml)
-​main_files = glob.glob("android/app/src/main/java//MainActivity.java", recursive=True)
-if main_files:
-with open(main_files[0], "r") as f:
-java_code = f.read()
-extra_imports = """import android.os.Bundle;
-import android.content.Intent;
-import android.net.Uri;
-import android.provider.Settings;
-import android.webkit.JavascriptInterface;
-"""
-extra_methods = """
-@Override
-public void onCreate(Bundle savedInstanceState) {
-super.onCreate(savedInstanceState);
-handleShortcutIntent(getIntent());
-if (this.bridge != null && this.bridge.getWebView() != null) {
-this.bridge.getWebView().addJavascriptInterface(new Object() {
-@JavascriptInterface
-public void openSetting(String type) {
-runOnUiThread(() -> {
-try {
-Intent intent;
-if ("overlay".equals(type)) {
-intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()));
-} else if ("usage".equals(type)) {
-intent = new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
-} else {
-intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
-}
-intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-startActivity(intent);
-} catch (Exception e) {
-Intent fallback = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
-fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-startActivity(fallback);
-}
-});
-}
-}, "AndroidNativeBridge");
-}
-}
-​@Override
-protected void onNewIntent(Intent intent) {
-super.onNewIntent(intent);
-handleShortcutIntent(intent);
-}
-​private void handleShortcutIntent(Intent intent) {
-if (intent != null && "notas".equals(intent.getStringExtra("open_tab"))) {
-if (this.bridge != null && this.bridge.getWebView() != null) {
-this.bridge.getWebView().postDelayed(() -> {
-this.bridge.getWebView().evaluateJavascript("if(typeof enterDistractionFreeNotes==='function'){enterDistractionFreeNotes();}", null);
-}, 600);
-}
-}
-}
-"""
-java_code = java_code.replace("public class MainActivity extends BridgeActivity {}", extra_imports + "\npublic class MainActivity extends BridgeActivity {\n" + extra_methods + "\n}")
-with open(main_files[0], "w") as f:
-f.write(java_code)
-PY
-​- name: 6. Compilar o arquivo APK
-run: |
-cd android
-chmod +x gradlew
-./gradlew assembleDebug
-​- name: 7. Disponibilizar APK para download
-uses: actions/upload-artifact@v4
-with:
-name: rotina-leve-apk
-path: android/app/build/outputs/apk/debug/app-debug.apk
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 1. Baixar o codigo do repositorio
+        uses: actions/checkout@v4
+
+      - name: 2. Instalar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: 3. Instalar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 4. Instalar dependencias do Capacitor
+        run: npm install
+
+      - name: 5. Criar projeto Android nativo e adicionar permissoes
+        run: |
+          npx cap add android
+          npx cap sync android
+          python3 << 'PYEOF'
+          import pathlib
+
+          manifest_path = pathlib.Path("android/app/src/main/AndroidManifest.xml")
+          manifest = manifest_path.read_text(encoding="utf-8")
+
+          if "xmlns:tools" not in manifest:
+              manifest = manifest.replace(
+                  'xmlns:android="http://schemas.android.com/apk/res/android"',
+                  'xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools"',
+                  1,
+              )
+
+          permissions = [
+              "android.permission.POST_NOTIFICATIONS",
+              "android.permission.SCHEDULE_EXACT_ALARM",
+              "android.permission.RECEIVE_BOOT_COMPLETED",
+              "android.permission.PACKAGE_USAGE_STATS",
+              "android.permission.SYSTEM_ALERT_WINDOW",
+          ]
+          internet_line = '<uses-permission android:name="android.permission.INTERNET" />'
+          additions = ""
+          for perm in permissions:
+              if perm not in manifest:
+                  extra = ' tools:ignore="ProtectedPermissions"' if perm.endswith("PACKAGE_USAGE_STATS") else ""
+                  additions += "\n    " + '<uses-permission android:name="' + perm + '"' + extra + " />"
+          if additions:
+              if internet_line in manifest:
+                  manifest = manifest.replace(internet_line, internet_line + additions, 1)
+              else:
+                  manifest = manifest.replace("<application", additions.strip() + "\n    <application", 1)
+
+          if "android.app.shortcuts" not in manifest:
+              meta = '            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />\n        '
+              manifest = manifest.replace("</activity>", meta + "</activity>", 1)
+
+          manifest_path.write_text(manifest, encoding="utf-8")
+
+          strings_path = pathlib.Path("android/app/src/main/res/values/strings.xml")
+          strings = strings_path.read_text(encoding="utf-8")
+          if "shortcut_note_short" not in strings:
+              new_strings = '    <string name="shortcut_note_short">Nova Nota</string>\n    <string name="shortcut_note_long">Anotação livre sem distrações</string>\n'
+              strings = strings.replace("</resources>", new_strings + "</resources>", 1)
+              strings_path.write_text(strings, encoding="utf-8")
+          print("AndroidManifest.xml e strings.xml atualizados")
+          PYEOF
+          mkdir -p android/app/src/main/res/xml
+          cat << 'EOF' > android/app/src/main/res/xml/shortcuts.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+              <shortcut
+                  android:shortcutId="quick_note_shortcut"
+                  android:enabled="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:shortcutShortLabel="@string/shortcut_note_short"
+                  android:shortcutLongLabel="@string/shortcut_note_long">
+                  <intent
+                      android:action="android.intent.action.VIEW"
+                      android:targetPackage="com.rotinaleve.microtarefas"
+                      android:targetClass="com.rotinaleve.microtarefas.MainActivity">
+                      <extra android:name="open_tab" android:value="notas" />
+                  </intent>
+              </shortcut>
+          </shortcuts>
+          EOF
+          python3 << 'PYEOF'
+          import pathlib
+
+          candidates = list(pathlib.Path("android/app/src/main/java").rglob("MainActivity.java"))
+          if not candidates:
+              raise SystemExit("MainActivity.java nao encontrado")
+          main_path = candidates[0]
+          code = main_path.read_text(encoding="utf-8")
+          if "AndroidNativeBridge" in code:
+              print("Ponte nativa ja presente, nada a injetar")
+          else:
+              imports = (
+                  "import android.os.Bundle;\n"
+                  "import android.content.Intent;\n"
+                  "import android.net.Uri;\n"
+                  "import android.provider.Settings;\n"
+                  "import android.webkit.JavascriptInterface;\n"
+              )
+              bridge_code = r'''
+          @Override
+          public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              handleShortcutIntent(getIntent());
+              if (this.bridge != null && this.bridge.getWebView() != null) {
+                  this.bridge.getWebView().addJavascriptInterface(new Object() {
+                      @JavascriptInterface
+                      public void openSetting(String type) {
+                          runOnUiThread(() -> {
+                              try {
+                                  Intent intent;
+                                  if ("overlay".equals(type)) {
+                                      intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getPackageName()));
+                                  } else if ("usage".equals(type)) {
+                                      intent = new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+                                  } else {
+                                      intent = new Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                          .putExtra(Settings.EXTRA_APP_PACKAGE, getPackageName());
+                                  }
+                                  intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                  startActivity(intent);
+                              } catch (Exception e) {
+                                  Intent fallback = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
+                                  fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                  startActivity(fallback);
+                              }
+                          });
+                      }
+                  }, "AndroidNativeBridge");
+              }
+          }
+
+          @Override
+          protected void onNewIntent(Intent intent) {
+              super.onNewIntent(intent);
+              handleShortcutIntent(intent);
+          }
+
+          private void handleShortcutIntent(Intent intent) {
+              if (intent != null && "notas".equals(intent.getStringExtra("open_tab"))) {
+                  if (this.bridge != null && this.bridge.getWebView() != null) {
+                      this.bridge.getWebView().postDelayed(() -> {
+                          this.bridge.getWebView().evaluateJavascript("if(typeof enterDistractionFreeNotes==='function'){enterDistractionFreeNotes();}", null);
+                      }, 600);
+                  }
+              }
+          }
+          '''
+              original = "public class MainActivity extends BridgeActivity {}"
+              if original not in code:
+                  raise SystemExit("Formato inesperado da MainActivity, injecao abortada")
+              code = code.replace(original, imports + "\npublic class MainActivity extends BridgeActivity {\n" + bridge_code + "\n}")
+              main_path.write_text(code, encoding="utf-8")
+              print("Ponte nativa injetada na MainActivity")
+          PYEOF
+
+      - name: 6. Compilar o arquivo APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: 7. Publicar o APK gerado
+        uses: actions/upload-artifact@v4
+        with:
+          name: rotina-leve-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
