@@ -6,164 +6,70 @@
   <meta name="theme-color" content="#FAF7F2" />
   <title>Rotina Leve • Microtarefas & Foco</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['Nunito', 'sans-serif'],
-          },
-          colors: {
-            cream: {
-              50: '#FDFBF7',
-              100: '#FAF7F2',
-              200: '#F3ECE1',
-              300: '#E6DCCB',
-            },
-            sage: {
-              50: '#F2F7F4',
-              100: '#E1EDE6',
-              200: '#C3DBCE',
-              500: '#4D8B6F',
-              600: '#3D735A',
-              700: '#315C49',
-            },
-            terracotta: {
-              50: '#FDF4F1',
-              100: '#FAE5DE',
-              500: '#D96B43',
-              600: '#C05630',
-            },
-            amberwarm: {
-              50: '#FFFBEB',
-              100: '#FEF3C7',
-              300: '#FCD34D',
-              500: '#F59E0B',
-              600: '#D97706',
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              cream: { 50: '#FDFBF7', 100: '#FAF7F2', 200: '#F3ECE1', 300: '#E6DCCB' },
+              sage: { 50: '#F2F7F4', 100: '#E1EDE6', 200: '#C3DBCE', 500: '#4D8B6F', 600: '#3D735A', 700: '#315C49' },
+              terracotta: { 50: '#FDF4F1', 100: '#FAE5DE', 500: '#D96B43', 600: '#C05630' },
+              amberwarm: { 50: '#FFFBEB', 100: '#FEF3C7', 300: '#FCD34D', 500: '#F59E0B', 600: '#D97706' }
             }
           }
         }
-      }
-    };
+      };
+    }
   </script>
 
   <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     body {
       background-color: #FAF7F2;
       color: #292524;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding-bottom: 105px;
       overscroll-behavior-y: none;
     }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    .pencil-strike-wrapper {
-      position: relative;
-      display: inline-block;
-    }
+    .pencil-strike-wrapper { position: relative; display: inline-block; }
     .pencil-strike-svg {
-      position: absolute;
-      left: -3px;
-      top: 50%;
-      width: calc(100% + 6px);
-      height: 14px;
-      transform: translateY(-50%);
-      pointer-events: none;
-      overflow: visible;
+      position: absolute; left: -3px; top: 50%;
+      width: calc(100% + 6px); height: 14px;
+      transform: translateY(-50%); pointer-events: none; overflow: visible;
     }
-    .pencil-path-1 {
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      animation: drawPencil 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    .pencil-path-2 {
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      animation: drawPencil 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.08s forwards;
-    }
-    .pencil-done-static .pencil-path-1,
-    .pencil-done-static .pencil-path-2 {
-      stroke-dashoffset: 0;
-      animation: none;
-    }
-
-    @keyframes drawPencil {
-      to {
-        stroke-dashoffset: 0;
-      }
-    }
+    .pencil-path-1 { stroke-dasharray: 420; stroke-dashoffset: 420; animation: drawPencil 0.42s ease-out forwards; }
+    .pencil-path-2 { stroke-dasharray: 420; stroke-dashoffset: 420; animation: drawPencil 0.36s ease-out 0.08s forwards; }
+    .pencil-done-static .pencil-path-1, .pencil-done-static .pencil-path-2 { stroke-dashoffset: 0; animation: none; }
+    @keyframes drawPencil { to { stroke-dashoffset: 0; } }
 
     @keyframes checkPop {
       0% { transform: scale(0.8); }
       50% { transform: scale(1.18); }
       100% { transform: scale(1); }
     }
-    .check-pop {
-      animation: checkPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+    .check-pop { animation: checkPop 0.32s ease-out; }
 
     @keyframes sirenBeacon {
-      0%, 100% {
-        transform: scale(1) rotate(-4deg);
-        filter: drop-shadow(0 0 4px rgba(239, 68, 68, 0.45));
-      }
-      50% {
-        transform: scale(1.13) rotate(4deg);
-        filter: drop-shadow(0 0 14px rgba(239, 68, 68, 0.9));
-      }
+      0%, 100% { transform: scale(1) rotate(-4deg); }
+      50% { transform: scale(1.12) rotate(4deg); }
     }
-    .siren-beacon {
-      animation: sirenBeacon 1.35s ease-in-out infinite;
-    }
-
-    @keyframes sirenCardGlow {
-      0%, 100% {
-        box-shadow: 0 4px 18px -2px rgba(220, 38, 38, 0.16);
-        border-color: rgba(239, 68, 68, 0.45);
-      }
-      50% {
-        box-shadow: 0 6px 24px -1px rgba(220, 38, 38, 0.32);
-        border-color: rgba(220, 38, 38, 0.85);
-      }
-    }
-    .siren-card-glow {
-      animation: sirenCardGlow 1.8s ease-in-out infinite;
-    }
+    .siren-beacon { animation: sirenBeacon 1.35s ease-in-out infinite; }
 
     @keyframes slideBannerDown {
       0% { transform: translateY(-110%); opacity: 0; }
       100% { transform: translateY(0); opacity: 1; }
     }
-    .silent-popup-enter {
-      animation: slideBannerDown 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .silent-popup-enter { animation: slideBannerDown 0.35s ease-out forwards; }
 
     .confetti-piece {
-      position: fixed;
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 9999;
-      animation: confettiFall 0.95s ease-out forwards;
+      position: fixed; width: 8px; height: 8px; border-radius: 2px;
+      pointer-events: none; z-index: 9999; animation: confettiFall 0.95s ease-out forwards;
     }
     @keyframes confettiFall {
       0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
@@ -171,11 +77,11 @@
     }
   </style>
 </head>
-<body class="min-h-screen pb-28 selection:bg-sage-200">
+<body>
 
   <!-- BANNER POP-UP SILENCIOSO -->
   <div id="silentNotificationBanner" class="fixed top-3 inset-x-3 z-50 hidden max-w-md mx-auto">
-    <div class="silent-popup-enter bg-stone-900/95 backdrop-blur-md text-white rounded-2xl p-3.5 shadow-2xl border border-red-500/50 flex items-center gap-3">
+    <div class="silent-popup-enter bg-stone-900 text-white rounded-2xl p-3.5 shadow-2xl border border-red-500/60 flex items-center gap-3">
       <div class="w-11 h-11 rounded-xl bg-red-500/20 border border-red-400/40 flex items-center justify-center shrink-0 siren-beacon">
         <svg class="w-6 h-6 text-red-400" viewBox="0 0 24 24" fill="none">
           <path d="M7 18V11C7 8.23858 9.23858 6 12 6C14.7614 6 17 8.23858 17 11V18" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="2"/>
@@ -184,101 +90,284 @@
         </svg>
       </div>
       <div class="flex-1 min-w-0">
-        <div class="flex items-center gap-1.5">
-          <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-300 bg-red-500/20 px-1.5 py-0.5 rounded">Aviso Silencioso • 30 min antes</span>
-        </div>
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-red-300 bg-red-500/20 px-1.5 py-0.5 rounded">Aviso Silencioso • 30 min antes</span>
         <p id="silentBannerText" class="text-sm font-bold text-white leading-snug mt-0.5 truncate">
           Você não pode esquecer de: Botar o feijão
         </p>
       </div>
-      <button type="button" onclick="dismissSilentBanner()" class="px-2.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white shrink-0">
+      <button type="button" onclick="dismissSilentBanner()" class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold text-white shrink-0">
         Ok
       </button>
     </div>
   </div>
 
-  <!-- HEADER GAMIFICADO -->
-  <header class="sticky top-0 z-30 bg-cream-100/90 backdrop-blur-md border-b border-cream-300/80">
-    <div class="max-w-md mx-auto px-4 pt-3.5 pb-3">
+  <!-- MODO FOCO TOTAL: NOTAS RÁPIDAS (SEM DISTRAÇÕES DE TAREFAS) -->
+  <div id="distractionFreeNotesScreen" class="fixed inset-0 z-40 hidden bg-cream-100 flex-col overflow-y-auto">
+    <div class="max-w-md w-full mx-auto px-4 pt-4 pb-10 space-y-4">
       <div class="flex items-center justify-between gap-2">
         <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-display font-extrabold text-xl text-stone-800 tracking-tight">Rotina Leve</h1>
-            <span id="levelBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amberwarm-100 text-amberwarm-600 border border-amberwarm-300/70">
-              ⭐ Nível 1
-            </span>
-          </div>
-          <p id="headerSubtitle" class="text-xs text-stone-500 mt-0.5">Um passo leve de cada vez</p>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-sage-700 bg-sage-100 px-2.5 py-0.5 rounded-full">
+            🔒 Espaço livre de distrações
+          </span>
+          <h1 class="font-extrabold text-xl text-stone-800 mt-1">📝 Minhas Anotações</h1>
         </div>
-
-        <button type="button" onclick="openTimerSetupModal()" title="Cronômetro Silencioso"
-          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-sage-100 hover:bg-sage-200/80 text-sage-800 border border-sage-200 text-xs font-bold transition active:scale-95">
-          <i data-lucide="timer" class="w-3.5 h-3.5 text-sage-700"></i>
-          <span>Focar</span>
-        </button>
-
-        <button type="button" onclick="openGuestModeModal()" title="Modo Visita Chegando! (30 min)"
-          class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-terracotta-100 hover:bg-terracotta-500 hover:text-white text-terracotta-600 border border-terracotta-500/30 text-xs font-extrabold transition active:scale-95">
-          <span>🏃‍♀️</span>
-          <span class="hidden xs:inline">Visita!</span>
-        </button>
-
-        <button type="button" id="cloudAccountBtn" onclick="openCloudModal()" title="Salvar Progresso na Nuvem"
-          class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-cream-200 hover:bg-cream-300 text-stone-700 border border-cream-300 text-xs font-bold transition active:scale-95">
-          <i data-lucide="cloud" class="w-3.5 h-3.5 text-stone-500" id="cloudStatusIcon"></i>
-          <span class="hidden sm:inline" id="cloudBtnLabel">Nuvem</span>
+        <button type="button" onclick="exitDistractionFreeNotes()"
+          class="px-3 py-2 rounded-2xl bg-cream-200 text-stone-700 text-xs font-extrabold border border-cream-300 active:scale-95">
+          Ir para Rotina →
         </button>
       </div>
 
+      <form onsubmit="addQuickNote(event, true)" class="bg-white rounded-3xl p-4 border border-cream-300 shadow-xs space-y-3">
+        <textarea id="focusNoteInput" rows="4" required
+          placeholder="Escreva aqui sua ideia, insight de vídeo, pensamento ou qualquer coisa que não quer perder..."
+          class="w-full px-3.5 py-3 rounded-2xl bg-cream-50 border border-cream-300 text-sm font-medium text-stone-800 focus:outline-none focus:border-sage-500"></textarea>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] text-stone-400 font-semibold">Salvo automaticamente por dia</span>
+          <button type="submit"
+            class="px-5 py-2.5 rounded-2xl bg-sage-600 text-white font-extrabold text-xs shadow-xs active:scale-95">
+            ✓ Salvar anotação
+          </button>
+        </div>
+      </form>
+
+      <div class="relative">
+        <input type="search" id="focusNotesSearchInput" oninput="renderNotesList('focusNotesListContainer', this.value)"
+          placeholder="🔍 Buscar nas anotações..."
+          class="w-full px-4 py-2.5 rounded-2xl bg-white border border-cream-300 text-xs font-bold text-stone-700" />
+      </div>
+
+      <div id="focusNotesListContainer" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- HEADER GAMIFICADO -->
+  <header id="mainAppHeader" class="sticky top-0 z-30 bg-cream-100/95 border-b border-cream-300">
+    <div class="max-w-md mx-auto px-4 pt-3.5 pb-3">
+      <div class="flex items-center justify-between gap-1.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="font-extrabold text-lg text-stone-800 tracking-tight">Rotina Leve</h1>
+            <span id="levelBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-amberwarm-100 text-amberwarm-600 border border-amberwarm-300">
+              ⭐ Nível 2
+            </span>
+          </div>
+          <p class="text-[11px] text-stone-500 mt-0.5">Um passo leve de cada vez</p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openTimerSetupModal()"
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-sage-100 text-sage-800 border border-sage-200 text-xs font-extrabold active:scale-95">
+            <svg class="w-3.5 h-3.5 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>
+            <span>Focar</span>
+          </button>
+
+          <button type="button" onclick="openGuestModeModal()"
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-terracotta-100 text-terracotta-600 border border-terracotta-500/30 text-xs font-extrabold active:scale-95">
+            <span>🏃‍♀️</span>
+            <span>Visita!</span>
+          </button>
+
+          <button type="button" id="cloudAccountBtn" onclick="openCloudModal()"
+            class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-cream-200 text-stone-700 border border-cream-300 text-xs font-extrabold active:scale-95">
+            <svg id="cloudStatusIcon" class="w-3.5 h-3.5 text-stone-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            <span id="cloudBtnLabel">Nuvem</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Barra de Progresso -->
-      <div class="mt-3 bg-white/80 rounded-2xl p-2.5 border border-cream-300/80 shadow-2xs">
+      <div class="mt-3 bg-white rounded-2xl p-2.5 border border-cream-300 shadow-xs">
         <div class="flex items-center justify-between text-xs mb-1.5">
-          <span id="progressLabel" class="font-bold text-stone-700">0 de 0 microtarefas hoje</span>
-          <span id="starsCounter" class="font-extrabold text-amberwarm-600">0 ⭐</span>
+          <span id="progressLabel" class="font-bold text-stone-700">0 de 10 microtarefas hoje</span>
+          <span id="starsCounter" class="font-extrabold text-amberwarm-600">80 ⭐</span>
         </div>
         <div class="w-full h-2.5 bg-cream-200 rounded-full overflow-hidden">
-          <div id="progressBarFill" class="h-full bg-gradient-to-r from-sage-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+          <div id="progressBarFill" class="h-full bg-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
       </div>
 
       <!-- Abas Principais -->
-      <div class="grid grid-cols-3 gap-1.5 mt-3 bg-cream-200/80 p-1 rounded-2xl">
+      <div class="flex items-center gap-1 mt-3 bg-cream-200 p-1 rounded-2xl overflow-x-auto no-scrollbar">
         <button type="button" onclick="switchTab('hoje')" id="tab-hoje"
-          class="tab-btn py-2 px-2 rounded-xl text-xs font-extrabold transition bg-white text-stone-800 shadow-2xs">
-          Hoje <span id="tabHojeCount" class="ml-0.5 text-[11px] text-sage-600"></span>
+          class="shrink-0 py-2 px-2.5 rounded-xl text-[11px] font-extrabold transition bg-white text-stone-800 shadow-xs">
+          Hoje <span id="tabHojeCount" class="text-[9px] text-sage-600"></span>
+        </button>
+        <button type="button" onclick="switchTab('cardapio')" id="tab-cardapio"
+          class="shrink-0 py-2 px-2.5 rounded-xl text-[11px] font-bold transition text-stone-600">
+          🍽️ Cardápio
+        </button>
+        <button type="button" onclick="switchTab('notas')" id="tab-notas"
+          class="shrink-0 py-2 px-2.5 rounded-xl text-[11px] font-bold transition text-stone-600">
+          📝 Notas
+        </button>
+        <button type="button" onclick="switchTab('mercado')" id="tab-mercado"
+          class="shrink-0 py-2 px-2.5 rounded-xl text-[11px] font-bold transition text-stone-600">
+          🛒 Mercado <span id="tabMercadoCount" class="text-[9px] text-terracotta-600"></span>
         </button>
         <button type="button" onclick="switchTab('meudia')" id="tab-meudia"
-          class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition text-stone-600 hover:text-stone-800">
-          Meu Dia <span id="tabMeuDiaCount" class="ml-0.5 text-[11px] text-emerald-600"></span>
+          class="shrink-0 py-2 px-2.5 rounded-xl text-[11px] font-bold transition text-stone-600">
+          Meu Dia <span id="tabMeuDiaCount" class="text-[9px] text-emerald-600"></span>
+        </button>
+        <button type="button" onclick="switchTab('coracao')" id="tab-coracao"
+          class="shrink-0 py-2 px-2.5 rounded-xl text-[11px] font-bold transition text-stone-600">
+          💛 Fé & Lar
         </button>
         <button type="button" onclick="switchTab('ritmo')" id="tab-ritmo"
-          class="tab-btn py-2 px-2 rounded-xl text-xs font-bold transition text-stone-600 hover:text-stone-800">
-          Ritmo & Tela
+          class="shrink-0 py-2 px-2.5 rounded-xl text-[11px] font-bold transition text-stone-600">
+          Ritmo
         </button>
       </div>
     </div>
   </header>
 
   <!-- CONTEÚDO PRINCIPAL -->
-  <main class="max-w-md mx-auto px-4 pt-3 space-y-4">
+  <main id="mainAppContent" class="max-w-md mx-auto px-4 pt-3 space-y-4">
 
-    <!-- ABA 1: ROTINA DE HOJE + SIRENE VERMELHA SILENCIOSA -->
+    <!-- ABA 1: ROTINA DE HOJE -->
     <section id="view-hoje" class="space-y-3.5">
       <div id="guestModeActiveBanner" class="hidden"></div>
       <div id="sirenAlertContainer" class="hidden"></div>
+
+      <!-- Card Compacto de Hidratação Diária -->
+      <div id="waterTrackerCard" class="bg-sky-50/90 border border-sky-200 rounded-3xl p-3.5 shadow-xs space-y-2.5"></div>
+
       <div id="contextFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
       <div id="taskListContainer" class="space-y-2.5"></div>
     </section>
 
-    <!-- ABA 2: MEU DIA (O QUE EU JÁ FIZ HOJE) -->
-    <section id="view-meudia" class="hidden space-y-4">
-      <div id="dailySummaryHero" class="bg-gradient-to-br from-sage-600 to-sage-700 text-white rounded-3xl p-5 shadow-md"></div>
+    <!-- ABA 2: CARDÁPIO SEMANAL & PREPARO DE DOMINGO -->
+    <section id="view-cardapio" class="hidden space-y-4">
+      <div class="bg-sage-600 text-white rounded-3xl p-4 shadow-md space-y-1">
+        <span class="text-[10px] font-extrabold uppercase tracking-wider text-sage-100">Cozinhar de uma vez e ficar livre</span>
+        <h2 class="font-extrabold text-lg leading-snug">🍽️ Cardápio da Semana</h2>
+        <p class="text-xs text-sage-100 leading-relaxed">
+          Organize o que comer na semana e marque o que você já vai deixar pronto no domingo.
+        </p>
+      </div>
 
-      <div class="bg-white rounded-2xl p-3.5 border border-cream-300 shadow-2xs">
+      <div class="bg-white rounded-3xl p-4 border border-amberwarm-300 space-y-3 shadow-xs">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-amberwarm-700 bg-amberwarm-100 px-2 py-0.5 rounded-full">
+              🍲 Mutirão de Domingo
+            </span>
+            <h3 class="font-extrabold text-sm text-stone-800 mt-1">O que preparar/adiantar para a semana:</h3>
+          </div>
+        </div>
+
+        <form onsubmit="addSundayPrepItem(event)" class="flex gap-2">
+          <input type="text" id="sundayPrepInput" required placeholder="Ex: Cozinhar feijão, desfiar frango, picar legumes..."
+            class="flex-1 px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold text-stone-800" />
+          <button type="submit" class="px-3.5 py-2 rounded-xl bg-amberwarm-500 text-stone-950 font-extrabold text-xs shrink-0">
+            + Add
+          </button>
+        </form>
+
+        <div id="sundayPrepListContainer" class="space-y-1.5"></div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="font-extrabold text-sm text-stone-800">Refeições por dia</h3>
+          <button type="button" onclick="openFullWeekMenuModal()"
+            class="text-[11px] font-extrabold text-sage-700 underline">
+            📋 Ver semana inteira
+          </button>
+        </div>
+
+        <div id="weekDaysSelectorBar" class="grid grid-cols-7 gap-1 bg-cream-200 p-1 rounded-2xl"></div>
+
+        <div id="selectedDayMenuCard" class="bg-white rounded-3xl p-4 border border-cream-300 space-y-3 shadow-xs"></div>
+      </div>
+    </section>
+
+    <!-- ABA 3: ANOTAÇÕES SEM DISTRAÇÃO -->
+    <section id="view-notas" class="hidden space-y-4">
+      <div class="bg-stone-800 text-white rounded-3xl p-4 shadow-md flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-stone-300">Sem feed, sem conversas, sem ruído</span>
+          <h2 class="font-extrabold text-lg leading-snug mt-0.5">📝 Anotações Livres</h2>
+          <p class="text-xs text-stone-300 mt-0.5">Ideias, vídeos, lembretes soltos — separados por dia.</p>
+        </div>
+        <button type="button" onclick="enterDistractionFreeNotes()"
+          class="px-3 py-2 rounded-2xl bg-white/15 text-white text-[11px] font-extrabold shrink-0">
+          Tela limpa ⛶
+        </button>
+      </div>
+
+      <div class="bg-sage-50 border border-sage-200 rounded-2xl p-3 flex items-start gap-2.5">
+        <span class="text-base">📲</span>
+        <p class="text-[11px] text-sage-900 leading-relaxed">
+          <b>Atalho na tela inicial:</b> No seu celular, segure o dedo sobre o ícone do <b>Rotina Leve</b> e arraste <b>"📝 Nova Nota"</b> para a tela inicial. Ele abre direto aqui sem mostrar tarefas!
+        </p>
+      </div>
+
+      <form onsubmit="addQuickNote(event, false)" class="bg-white rounded-3xl p-4 border border-cream-300 space-y-2.5">
+        <textarea id="tabNoteInput" rows="3" required
+          placeholder="Escreva sua anotação ou ideia aqui..."
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-100 border border-cream-300 text-xs font-semibold text-stone-800"></textarea>
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] text-stone-400">Organizado automaticamente por data</span>
+          <button type="submit"
+            class="px-4 py-2 rounded-xl bg-stone-800 text-white font-extrabold text-xs shadow-xs active:scale-95">
+            + Guardar nota
+          </button>
+        </div>
+      </form>
+
+      <input type="search" id="tabNotesSearchInput" oninput="renderNotesList('tabNotesListContainer', this.value)"
+        placeholder="🔍 Procurar nas suas anotações..."
+        class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-cream-300 text-xs font-bold text-stone-700" />
+
+      <div id="tabNotesListContainer" class="space-y-3"></div>
+    </section>
+
+    <!-- ABA 4: LISTA DE MERCADO -->
+    <section id="view-mercado" class="hidden space-y-4">
+      <div class="bg-sage-600 text-white rounded-3xl p-4 shadow-md flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-sage-100">Para não esquecer no corredor</span>
+          <h2 class="font-extrabold text-lg leading-snug mt-0.5">🛒 Lista de Mercado</h2>
+          <p id="marketCounterSubtitle" class="text-xs text-sage-100 mt-0.5">0 itens pendentes</p>
+        </div>
+        <button type="button" onclick="clearCheckedMarketItems()"
+          class="px-3 py-2 rounded-2xl bg-white/15 text-white text-[11px] font-extrabold shrink-0">
+          Limpar riscados
+        </button>
+      </div>
+
+      <form onsubmit="addMarketItem(event)" class="bg-white rounded-3xl p-3.5 border border-cream-300 space-y-2.5">
+        <div class="flex gap-2">
+          <input type="text" id="marketItemNameInput" required placeholder="Ex: Leite, fralda, arroz, banana..."
+            class="flex-1 px-3.5 py-2.5 rounded-2xl bg-cream-100 border border-cream-300 text-xs font-bold text-stone-800" />
+          <input type="text" id="marketItemQtyInput" placeholder="Qtd (ex: 2)"
+            class="w-24 px-2.5 py-2.5 rounded-2xl bg-cream-100 border border-cream-300 text-xs font-bold text-stone-800 text-center" />
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <select id="marketCategorySelect" class="px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold text-stone-700">
+            <option value="🥦 Hortifruti">🥦 Hortifruti</option>
+            <option value="🥛 Geladeira & Frios">🥛 Geladeira & Frios</option>
+            <option value="🍚 Despensa">🍚 Despensa</option>
+            <option value="🧼 Limpeza & Casa">🧼 Limpeza & Casa</option>
+            <option value="👶 Helena & Higiene">👶 Helena & Higiene</option>
+          </select>
+          <button type="submit"
+            class="px-4 py-2 rounded-xl bg-terracotta-500 text-white font-extrabold text-xs shadow-xs active:scale-95">
+            + Adicionar item
+          </button>
+        </div>
+      </form>
+
+      <div id="marketListContainer" class="space-y-2"></div>
+    </section>
+
+    <!-- ABA 5: MEU DIA & HISTÓRICO DE ONTEM -->
+    <section id="view-meudia" class="hidden space-y-4">
+      <div id="dailySummaryHero" class="bg-sage-600 text-white rounded-3xl p-5 shadow-md"></div>
+
+      <div class="bg-white rounded-2xl p-3.5 border border-cream-300">
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-extrabold text-stone-700 flex items-center gap-1.5">
-            <span>⚡</span> Fiz agora e nem tinha anotado:
-          </span>
+          <span class="text-xs font-extrabold text-stone-700">⚡ Fiz agora e nem tinha anotado:</span>
           <span class="text-[11px] text-stone-400">+10 ⭐</span>
         </div>
         <div id="quickDoneChips" class="flex flex-wrap gap-1.5"></div>
@@ -286,26 +375,124 @@
 
       <div class="space-y-2">
         <div class="flex items-center justify-between px-1">
-          <h2 class="font-display font-extrabold text-sm text-stone-800">Conquistas riscadas hoje</h2>
+          <h2 class="font-extrabold text-sm text-stone-800">Conquistas riscadas hoje</h2>
           <span id="completedTotalBadge" class="text-xs font-bold text-sage-700 bg-sage-100 px-2.5 py-0.5 rounded-full">0 feitas</span>
         </div>
         <div id="completedHistoryList" class="space-y-2"></div>
       </div>
+
+      <div class="space-y-2 pt-2">
+        <div class="flex items-center justify-between px-1">
+          <h2 class="font-extrabold text-sm text-stone-800">Conquistas salvas de ontem</h2>
+          <span id="yesterdayCompletedBadge" class="text-xs font-bold text-amberwarm-700 bg-amberwarm-100 px-2.5 py-0.5 rounded-full">8 feitas</span>
+        </div>
+        <div id="yesterdayHistoryList" class="space-y-2"></div>
+      </div>
     </section>
 
-    <!-- ABA 3: RITMO & TELA -->
+    <!-- ABA 6: FÉ, FAMÍLIA & LEMBRETES DO CORAÇÃO -->
+    <section id="view-coracao" class="hidden space-y-4">
+      <div class="bg-amberwarm-500 text-stone-950 rounded-3xl p-5 shadow-md space-y-1.5">
+        <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/40 text-[10px] font-extrabold uppercase tracking-wider">
+          Pausas que aquecem a alma
+        </span>
+        <h2 class="font-extrabold text-lg leading-snug">
+          Lembretes do Coração & Fé
+        </h2>
+        <p class="text-xs text-stone-900/90 leading-relaxed">
+          Escreva frases que você quer receber ao longo do dia para lembrar do que realmente importa.
+        </p>
+      </div>
+
+      <form onsubmit="addHeartReminder(event)" class="bg-white rounded-3xl p-4 border border-cream-300 space-y-3">
+        <label class="block text-xs font-extrabold text-stone-700">Escreva seu lembrete de carinho / oração:</label>
+        <textarea id="heartReminderInput" rows="2" required
+          placeholder="Ex: Você já abraçou a Helena hoje sem pressa de soltar?"
+          class="w-full px-3.5 py-2.5 rounded-2xl bg-cream-100 border border-cream-300 text-xs font-semibold text-stone-800"></textarea>
+
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-xs font-bold text-stone-600">
+            <span>Entregar</span>
+            <select id="heartFreqSelect" class="px-2.5 py-1.5 rounded-xl bg-cream-100 border border-cream-300 font-extrabold text-stone-800 text-xs">
+              <option value="1">1x ao dia</option>
+              <option value="2" selected>2x ao dia</option>
+              <option value="3">3x ao dia</option>
+            </select>
+            <span>sem som</span>
+          </div>
+          <button type="submit"
+            class="px-4 py-2 rounded-xl bg-amberwarm-500 text-stone-950 font-extrabold text-xs shadow-xs active:scale-95">
+            + Salvar
+          </button>
+        </div>
+      </form>
+
+      <div class="space-y-2">
+        <div class="flex items-center justify-between px-1">
+          <h3 class="font-extrabold text-sm text-stone-800">Suas mensagens ativas</h3>
+          <button type="button" onclick="previewRandomHeartReminder()"
+            class="text-[11px] font-extrabold text-terracotta-600 underline">
+            ✨ Receber uma agora
+          </button>
+        </div>
+        <div id="heartRemindersList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ABA 7: RITMO & TELA -->
     <section id="view-ritmo" class="hidden space-y-4">
       <div id="yesterdayComparisonCard"></div>
 
-      <!-- Escudo Anti-Reels -->
-      <div class="bg-white rounded-3xl p-4 border border-cream-300 shadow-2xs space-y-3.5">
+      <!-- Central de Permissões Reais do Android -->
+      <div class="bg-white rounded-3xl p-4 border border-cream-300 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-extrabold text-sm text-stone-800">Permissões do Celular (APK)</h3>
+            <p class="text-[11px] text-stone-500">Toque para abrir a tela oficial do Android</p>
+          </div>
+          <span id="nativePermStatusBadge" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-amberwarm-100 text-amberwarm-700">
+            Configurar
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <button type="button" onclick="requestAndroidNotificationsPermission()"
+            class="w-full py-2.5 px-3.5 rounded-2xl bg-sage-50 border border-sage-200 flex items-center justify-between text-left active:scale-98">
+            <div>
+              <p class="text-xs font-extrabold text-sage-800">1. Permitir Notificações Pop-up</p>
+              <p class="text-[11px] text-stone-500">Para avisar 30 min antes e mandar lembretes do coração</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-sage-600 text-white text-[11px] font-extrabold shrink-0">Pedir</span>
+          </button>
+
+          <button type="button" onclick="openAndroidSystemSetting('overlay')"
+            class="w-full py-2.5 px-3.5 rounded-2xl bg-cream-100 border border-cream-300 flex items-center justify-between text-left active:scale-98">
+            <div>
+              <p class="text-xs font-extrabold text-stone-800">2. Sobreposição de Tela</p>
+              <p class="text-[11px] text-stone-500">Abre a tela oficial "Sobrepor a outros apps"</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-stone-800 text-white text-[11px] font-extrabold shrink-0">Abrir</span>
+          </button>
+
+          <button type="button" onclick="openAndroidSystemSetting('usage')"
+            class="w-full py-2.5 px-3.5 rounded-2xl bg-cream-100 border border-cream-300 flex items-center justify-between text-left active:scale-98">
+            <div>
+              <p class="text-xs font-extrabold text-stone-800">3. Acesso ao Tempo de Uso</p>
+              <p class="text-[11px] text-stone-500">Abre a tela oficial "Acesso aos dados de uso"</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-stone-800 text-white text-[11px] font-extrabold shrink-0">Abrir</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-4 border border-cream-300 space-y-3.5">
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0">
-              <i data-lucide="shield-alert" class="w-5 h-5"></i>
+            <div class="w-10 h-10 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0 text-lg">
+              🛡️
             </div>
             <div>
-              <h3 class="font-display font-extrabold text-sm text-stone-800">Escudo Anti-Reels (Acumulado)</h3>
+              <h3 class="font-extrabold text-sm text-stone-800">Escudo Anti-Reels (Acumulado)</h3>
               <p class="text-xs text-stone-500">15 min: aviso • 30 min no dia: sacolejo na tela</p>
             </div>
           </div>
@@ -314,37 +501,32 @@
           </span>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5 bg-cream-100 p-1 rounded-2xl border border-cream-300/70">
+        <div class="grid grid-cols-3 gap-1.5 bg-cream-100 p-1 rounded-2xl border border-cream-300">
           <button type="button" onclick="selectSocialApp('instagram')" id="social-btn-instagram"
-            class="social-app-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-white text-stone-800 shadow-2xs transition">
+            class="py-2 px-2 rounded-xl text-xs font-extrabold bg-white text-stone-800 shadow-xs">
             📸 Instagram
           </button>
           <button type="button" onclick="selectSocialApp('facebook')" id="social-btn-facebook"
-            class="social-app-btn py-2 px-2 rounded-xl text-xs font-bold text-stone-500 transition">
+            class="py-2 px-2 rounded-xl text-xs font-bold text-stone-500">
             📘 Facebook
           </button>
           <button type="button" onclick="selectSocialApp('tiktok')" id="social-btn-tiktok"
-            class="social-app-btn py-2 px-2 rounded-xl text-xs font-bold text-stone-500 transition">
+            class="py-2 px-2 rounded-xl text-xs font-bold text-stone-500">
             🎵 TikTok
           </button>
         </div>
 
-        <div id="socialGuardPanel" class="bg-cream-100 rounded-2xl p-3.5 border border-cream-300/80 space-y-3"></div>
-
-        <p class="text-[11px] text-stone-400 leading-relaxed">
-          * No Android nativo (APK), ele soma o tempo total mesmo se você fechar e abrir o app de novo. Aqui você pode testar tanto o aviso de 15 min quanto a tela de sacolejo dos 30 min.
-        </p>
+        <div id="socialGuardPanel" class="bg-cream-100 rounded-2xl p-3.5 border border-cream-300 space-y-3"></div>
       </div>
     </section>
-
   </main>
 
-  <!-- MINI PLAYER FLUTUANTE DO CRONÔMETRO SILENCIOSO -->
+  <!-- MINI PLAYER FLUTUANTE DO CRONÔMETRO -->
   <div id="floatingTimerBar" class="fixed bottom-20 inset-x-4 z-30 hidden max-w-md mx-auto">
     <div onclick="openTimerRunningModal()"
       class="cursor-pointer bg-stone-900 text-white rounded-2xl px-4 py-2.5 shadow-xl border border-stone-700 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
         <div class="truncate">
           <p class="text-[10px] uppercase tracking-wider text-stone-400 font-bold">Cronômetro silencioso ativo</p>
           <p id="miniTimerTaskTitle" class="text-xs font-bold truncate">Focando...</p>
@@ -355,39 +537,131 @@
   </div>
 
   <!-- BARRA INFERIOR FIXA -->
-  <div class="fixed bottom-0 inset-x-0 z-30 bg-cream-100/95 backdrop-blur-md border-t border-cream-300 px-4 py-3">
-    <div class="max-w-md mx-auto flex items-center gap-2.5">
-      <button type="button" onclick="openQuickDoneModal()"
-        class="px-3.5 py-3 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-800 font-extrabold text-xs flex items-center gap-1.5 transition active:scale-95 shrink-0 border border-sage-200">
-        <i data-lucide="sparkles" class="w-4 h-4 text-sage-600"></i>
-        <span>Já fiz!</span>
+  <div id="mainBottomBar" class="fixed bottom-0 inset-x-0 z-30 bg-cream-100/95 border-t border-cream-300 px-4 py-3">
+    <div class="max-w-md mx-auto flex items-center gap-2">
+      <button type="button" onclick="openQuickPickCatalogModal()"
+        class="px-3 py-3 rounded-2xl bg-sage-100 text-sage-800 font-extrabold text-xs flex items-center gap-1 active:scale-95 shrink-0 border border-sage-200">
+        <span>🔁</span>
+        <span>Repetir</span>
       </button>
 
       <button type="button" onclick="openNewTaskModal()"
-        class="flex-1 py-3 px-4 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-extrabold text-sm shadow-md shadow-terracotta-500/20 flex items-center justify-center gap-2 transition active:scale-95">
-        <i data-lucide="plus" class="w-5 h-5"></i>
+        class="flex-1 py-3 px-4 rounded-2xl bg-terracotta-500 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 active:scale-95">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span>Nova microtarefa</span>
       </button>
     </div>
   </div>
 
+  <!-- MODAL: CONFIGURAR META DE ÁGUA & LEMBRETE -->
+  <div id="waterSettingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-cream-300 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700">Hidratação Leve</span>
+          <h3 class="font-extrabold text-lg text-stone-800">💧 Meta & Lembretes de Água</h3>
+        </div>
+        <button type="button" onclick="closeModal('waterSettingsModal')" class="p-2 rounded-xl bg-cream-200 text-stone-700 font-bold">✕</button>
+      </div>
+
+      <form onsubmit="saveWaterSettings(event)" class="space-y-4">
+        <div class="bg-white rounded-2xl p-3.5 border border-cream-300 space-y-2">
+          <label class="block text-xs font-extrabold text-stone-700">Qual sua meta diária de água (em ml)?</label>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" onclick="document.getElementById('waterGoalInput').value=1500" class="py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-800">1.5L</button>
+            <button type="button" onclick="document.getElementById('waterGoalInput').value=2000" class="py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-800">2.0L</button>
+            <button type="button" onclick="document.getElementById('waterGoalInput').value=2500" class="py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-800">2.5L</button>
+            <button type="button" onclick="document.getElementById('waterGoalInput').value=3000" class="py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-sky-800">3.0L</button>
+          </div>
+          <input type="number" id="waterGoalInput" min="500" max="6000" step="100" required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-sm font-extrabold text-stone-800 mt-1" />
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-cream-300 space-y-2">
+          <label class="block text-xs font-extrabold text-stone-700">Lembrete silencioso de beber água:</label>
+          <select id="waterReminderIntervalSelect" class="w-full px-3 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-extrabold text-stone-800">
+            <option value="0">Desativado (só eu marco)</option>
+            <option value="60">A cada 1 hora (08h às 21h)</option>
+            <option value="90">A cada 1h30 (08h às 21h)</option>
+            <option value="120" selected>A cada 2 horas (08h às 21h)</option>
+            <option value="180">A cada 3 horas (08h às 21h)</option>
+          </select>
+          <p class="text-[11px] text-stone-500">Envia apenas um pop-up visual discreto sem apitar.</p>
+        </div>
+
+        <div class="flex gap-2">
+          <button type="button" onclick="resetTodayWater()" class="px-3.5 py-3 rounded-2xl bg-cream-200 text-stone-700 font-bold text-xs">
+            Zerar hoje
+          </button>
+          <button type="submit" class="flex-1 py-3 rounded-2xl bg-sky-600 text-white font-extrabold text-xs shadow-md">
+            Salvar configuração
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: VISÃO GERAL DA SEMANA INTEIRA (CARDÁPIO) -->
+  <div id="fullWeekMenuModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-cream-300 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3 shrink-0">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sage-700">Resumo completo</span>
+          <h3 class="font-extrabold text-lg text-stone-800">📋 Cardápio da Semana Inteira</h3>
+        </div>
+        <button type="button" onclick="closeModal('fullWeekMenuModal')" class="p-2 rounded-xl bg-cream-200 text-stone-700 font-bold">✕</button>
+      </div>
+      <div id="fullWeekMenuContent" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 0: CATÁLOGO RÁPIDO "REPETIR DO DIA / FREQUENTES" -->
+  <div id="quickPickCatalogModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 p-0 sm:p-4">
+    <div class="bg-cream-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-cream-300 max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3 shrink-0">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-sage-700">1 toque para colocar hoje</span>
+          <h3 class="font-extrabold text-lg text-stone-800">🔁 Tarefas Frequentes & de Ontem</h3>
+        </div>
+        <button type="button" onclick="closeModal('quickPickCatalogModal')" class="p-2 rounded-xl bg-cream-200 text-stone-700 font-bold">✕</button>
+      </div>
+
+      <p class="text-xs text-stone-500 mb-3 shrink-0">
+        Toque nas tarefas que você quer puxar para a sua lista de <b>Hoje</b> sem precisar redigitar nada:
+      </p>
+
+      <div id="quickPickCatalogList" class="space-y-2 overflow-y-auto pr-1 flex-1"></div>
+
+      <div class="pt-3 mt-2 border-t border-cream-300 shrink-0">
+        <button type="button" onclick="closeModal('quickPickCatalogModal')"
+          class="w-full py-3 rounded-2xl bg-stone-800 text-white font-extrabold text-xs">
+          Pronto, ver minha lista de hoje
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL 1: NOVA / EDITAR MICROTAREFA -->
-  <div id="taskModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/45 backdrop-blur-xs p-0 sm:p-4">
+  <div id="taskModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 p-0 sm:p-4">
     <div class="bg-cream-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-cream-300 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h3 id="taskModalTitle" class="font-display font-extrabold text-lg text-stone-800">Nova microtarefa</h3>
-        <button type="button" onclick="closeModal('taskModal')" class="p-2 rounded-xl bg-cream-200 text-stone-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <h3 id="taskModalTitle" class="font-extrabold text-lg text-stone-800">Nova microtarefa</h3>
+        <button type="button" onclick="closeModal('taskModal')" class="p-2 rounded-xl bg-cream-200 text-stone-700 font-bold">✕</button>
       </div>
 
       <form id="taskForm" onsubmit="saveTaskFromModal(event)" class="space-y-4">
         <input type="hidden" id="editTaskId" value="" />
 
         <div>
-          <label class="block text-xs font-extrabold text-stone-700 mb-1.5">O que precisa ser feito?</label>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-extrabold text-stone-700">O que precisa ser feito?</label>
+            <button type="button" onclick="closeModal('taskModal'); openQuickPickCatalogModal();"
+              class="text-[11px] font-extrabold text-sage-700 underline">
+              🔁 Escolher das já feitas
+            </button>
+          </div>
           <input type="text" id="taskTitleInput" required placeholder="Ex: Botar o feijão para cozinhar"
-            class="w-full px-3.5 py-3 rounded-2xl bg-white border border-cream-300 text-sm font-medium text-stone-800 focus:outline-none focus:border-sage-500" />
+            class="w-full px-3.5 py-3 rounded-2xl bg-white border border-cream-300 text-sm font-medium text-stone-800" />
         </div>
 
         <div>
@@ -395,34 +669,33 @@
           <div class="grid grid-cols-3 gap-2">
             <label class="cursor-pointer">
               <input type="radio" name="priority" value="urgent" class="peer sr-only" />
-              <div class="py-2.5 px-2 rounded-2xl border border-cream-300 bg-white text-center text-xs font-bold text-stone-600 peer-checked:bg-red-50 peer-checked:border-red-500 peer-checked:text-red-700 transition">
+              <div class="py-2.5 px-2 rounded-2xl border border-cream-300 bg-white text-center text-xs font-bold text-stone-600 peer-checked:bg-red-50 peer-checked:border-red-500 peer-checked:text-red-700">
                 🚨 Urgente
               </div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="priority" value="important" class="peer sr-only" checked />
-              <div class="py-2.5 px-2 rounded-2xl border border-cream-300 bg-white text-center text-xs font-bold text-stone-600 peer-checked:bg-amberwarm-50 peer-checked:border-amberwarm-500 peer-checked:text-amberwarm-700 transition">
+              <div class="py-2.5 px-2 rounded-2xl border border-cream-300 bg-white text-center text-xs font-bold text-stone-600 peer-checked:bg-amberwarm-50 peer-checked:border-amberwarm-500 peer-checked:text-amberwarm-700">
                 🟡 Importante
               </div>
             </label>
             <label class="cursor-pointer">
               <input type="radio" name="priority" value="normal" class="peer sr-only" />
-              <div class="py-2.5 px-2 rounded-2xl border border-cream-300 bg-white text-center text-xs font-bold text-stone-600 peer-checked:bg-sage-50 peer-checked:border-sage-500 peer-checked:text-sage-700 transition">
+              <div class="py-2.5 px-2 rounded-2xl border border-cream-300 bg-white text-center text-xs font-bold text-stone-600 peer-checked:bg-sage-50 peer-checked:border-sage-500 peer-checked:text-sage-700">
                 🌿 Leve
               </div>
             </label>
           </div>
-          <p class="text-[11px] text-stone-500 mt-1">Tarefas <b>Urgentes</b> acendem a sirene vermelha silenciosa no topo.</p>
         </div>
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
             <label class="text-xs font-extrabold text-stone-700">Quando fazer?</label>
-            <button type="button" onclick="openCustomContextModal()" class="text-[11px] font-bold text-sage-700 hover:underline">
+            <button type="button" onclick="openCustomContextModal()" class="text-[11px] font-bold text-sage-700 underline">
               + Criar momento
             </button>
           </div>
-          <select id="taskContextSelect" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-cream-300 text-sm font-semibold text-stone-700 focus:outline-none focus:border-sage-500"></select>
+          <select id="taskContextSelect" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-cream-300 text-sm font-semibold text-stone-700"></select>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 bg-white p-3 rounded-2xl border border-cream-300">
@@ -438,25 +711,41 @@
           </div>
         </div>
 
+        <div class="bg-white p-3 rounded-2xl border border-cream-300 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-[11px] font-extrabold text-stone-700">⏱️ Quanto tempo acha que demora?</label>
+            <span class="text-[10px] text-stone-400">Opcional</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setTaskEstMinutes(5)" class="px-2.5 py-1.5 rounded-xl bg-cream-100 border border-cream-300 text-[11px] font-bold text-stone-700">5m</button>
+            <button type="button" onclick="setTaskEstMinutes(10)" class="px-2.5 py-1.5 rounded-xl bg-cream-100 border border-cream-300 text-[11px] font-bold text-stone-700">10m</button>
+            <button type="button" onclick="setTaskEstMinutes(20)" class="px-2.5 py-1.5 rounded-xl bg-cream-100 border border-cream-300 text-[11px] font-bold text-stone-700">20m</button>
+            <button type="button" onclick="setTaskEstMinutes(60)" class="px-2.5 py-1.5 rounded-xl bg-cream-100 border border-cream-300 text-[11px] font-bold text-stone-700">1h</button>
+            <div class="flex-1 flex items-center gap-1 bg-cream-100 border border-cream-300 rounded-xl px-2 py-1">
+              <input type="number" id="taskEstMinutesInput" min="1" max="600" placeholder="min"
+                class="w-full bg-transparent text-xs font-extrabold text-stone-800 text-right" />
+              <span class="text-[10px] font-bold text-stone-500">min</span>
+            </div>
+          </div>
+        </div>
+
         <button type="submit"
-          class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-sm shadow-md transition active:scale-98">
+          class="w-full py-3.5 rounded-2xl bg-sage-600 text-white font-extrabold text-sm shadow-md active:scale-98">
           Salvar microtarefa
         </button>
       </form>
     </div>
   </div>
 
-  <!-- MODAL 2: ADIAR TAREFA (ESTILO AGENDA DENTRO DO APP) -->
-  <div id="postponeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/45 backdrop-blur-xs p-0 sm:p-4">
+  <!-- MODAL 2: ADIAR TAREFA -->
+  <div id="postponeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 p-0 sm:p-4">
     <div class="bg-cream-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-cream-300 space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-terracotta-600">Reagendar sem culpa</span>
-          <h3 id="postponeTaskTitle" class="font-display font-extrabold text-base text-stone-800 truncate max-w-[270px]">Tarefa</h3>
+          <h3 id="postponeTaskTitle" class="font-extrabold text-base text-stone-800 truncate max-w-[260px]">Tarefa</h3>
         </div>
-        <button type="button" onclick="closeModal('postponeModal')" class="p-2 rounded-xl bg-cream-200 text-stone-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button type="button" onclick="closeModal('postponeModal')" class="p-2 rounded-xl bg-cream-200 text-stone-700 font-bold">✕</button>
       </div>
 
       <input type="hidden" id="postponeTaskId" value="" />
@@ -465,26 +754,22 @@
         <p class="text-xs font-extrabold text-stone-600 mb-2">Atalhos rápidos:</p>
         <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="quickPostponePreset('afternoon')"
-            class="py-2.5 px-2 rounded-2xl bg-white hover:bg-amberwarm-50 border border-cream-300 text-xs font-bold text-stone-700 text-center transition active:scale-95">
+            class="py-2.5 px-2 rounded-2xl bg-white border border-cream-300 text-xs font-bold text-stone-700 text-center">
             ☀️ Hoje de tarde
           </button>
           <button type="button" onclick="quickPostponePreset('helena_sleep')"
-            class="py-2.5 px-2 rounded-2xl bg-white hover:bg-sage-50 border border-cream-300 text-xs font-bold text-stone-700 text-center transition active:scale-95">
+            class="py-2.5 px-2 rounded-2xl bg-white border border-cream-300 text-xs font-bold text-stone-700 text-center">
             😴 Helena dormir
           </button>
           <button type="button" onclick="quickPostponePreset('tomorrow')"
-            class="py-2.5 px-2 rounded-2xl bg-white hover:bg-terracotta-50 border border-cream-300 text-xs font-bold text-stone-700 text-center transition active:scale-95">
+            class="py-2.5 px-2 rounded-2xl bg-white border border-cream-300 text-xs font-bold text-stone-700 text-center">
             📅 Para amanhã
           </button>
         </div>
       </div>
 
       <div class="bg-white rounded-2xl p-3.5 border border-cream-300 space-y-3">
-        <p class="text-xs font-extrabold text-stone-700 flex items-center gap-1.5">
-          <i data-lucide="calendar-clock" class="w-4 h-4 text-sage-600"></i>
-          <span>Ou escolha dia e horário exatos:</span>
-        </p>
-
+        <p class="text-xs font-extrabold text-stone-700">Ou escolha dia e horário exatos:</p>
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-[11px] font-bold text-stone-500 mb-1">Nova data</label>
@@ -497,7 +782,6 @@
               class="w-full px-3 py-2.5 rounded-xl bg-cream-100 border border-cream-300 text-xs font-extrabold text-stone-800" />
           </div>
         </div>
-
         <div>
           <label class="block text-[11px] font-bold text-stone-500 mb-1">Momento do dia</label>
           <select id="postponeContextSelect"
@@ -506,23 +790,21 @@
       </div>
 
       <button type="button" onclick="applyPostponeFromModal()"
-        class="w-full py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-sm shadow-md transition active:scale-98">
+        class="w-full py-3.5 rounded-2xl bg-sage-600 text-white font-extrabold text-sm shadow-md">
         Confirmar novo horário
       </button>
     </div>
   </div>
 
-  <!-- MODAL 3: INICIAR CRONÔMETRO SILENCIOSO -->
-  <div id="timerSetupModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/45 backdrop-blur-xs p-0 sm:p-4">
+  <!-- MODAL 3: CRONÔMETRO SETUP -->
+  <div id="timerSetupModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 p-0 sm:p-4">
     <div class="bg-cream-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-cream-300 space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <span class="text-[11px] font-extrabold uppercase tracking-wider text-sage-700">100% Silencioso (Zero bipe)</span>
-          <h3 class="font-display font-extrabold text-lg text-stone-800">Cronômetro de Foco</h3>
+          <h3 class="font-extrabold text-lg text-stone-800">Cronômetro de Foco</h3>
         </div>
-        <button type="button" onclick="closeModal('timerSetupModal')" class="p-2 rounded-xl bg-cream-200 text-stone-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button type="button" onclick="closeModal('timerSetupModal')" class="p-2 rounded-xl bg-cream-200 text-stone-700 font-bold">✕</button>
       </div>
 
       <div>
@@ -534,9 +816,9 @@
       <div>
         <label class="block text-xs font-extrabold text-stone-700 mb-1.5">Meta de tempo (continua no negativo sem apitar)</label>
         <div class="grid grid-cols-4 gap-2">
-          <button type="button" onclick="startSilentTimer(5)" class="py-2.5 rounded-xl bg-white border border-cream-300 font-extrabold text-xs text-stone-700 hover:border-sage-500">5 min</button>
-          <button type="button" onclick="startSilentTimer(10)" class="py-2.5 rounded-xl bg-white border border-cream-300 font-extrabold text-xs text-stone-700 hover:border-sage-500">10 min</button>
-          <button type="button" onclick="startSilentTimer(15)" class="py-2.5 rounded-xl bg-white border border-cream-300 font-extrabold text-xs text-stone-700 hover:border-sage-500">15 min</button>
+          <button type="button" onclick="startSilentTimer(5)" class="py-2.5 rounded-xl bg-white border border-cream-300 font-extrabold text-xs text-stone-700">5 min</button>
+          <button type="button" onclick="startSilentTimer(10)" class="py-2.5 rounded-xl bg-white border border-cream-300 font-extrabold text-xs text-stone-700">10 min</button>
+          <button type="button" onclick="startSilentTimer(15)" class="py-2.5 rounded-xl bg-white border border-cream-300 font-extrabold text-xs text-stone-700">15 min</button>
           <button type="button" onclick="startSilentTimer(0)" class="py-2.5 rounded-xl bg-sage-600 text-white font-extrabold text-xs">Livre</button>
         </div>
       </div>
@@ -544,18 +826,18 @@
   </div>
 
   <!-- MODAL 4: CRONÔMETRO RODANDO -->
-  <div id="timerRunningModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 backdrop-blur-sm p-4">
+  <div id="timerRunningModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/60 p-4">
     <div class="bg-cream-50 w-full max-w-sm rounded-3xl p-6 shadow-2xl border border-cream-300 text-center space-y-5">
       <div class="flex items-center justify-between">
         <span class="px-2.5 py-1 rounded-full bg-sage-100 text-sage-700 text-[11px] font-extrabold">🔇 Modo Silencioso</span>
-        <button type="button" onclick="closeModal('timerRunningModal')" class="text-xs font-bold text-stone-500 hover:text-stone-800">
+        <button type="button" onclick="closeModal('timerRunningModal')" class="text-xs font-bold text-stone-500">
           Minimizar ↓
         </button>
       </div>
 
       <div>
         <p class="text-xs text-stone-500">Focando em:</p>
-        <h3 id="runningTimerTitle" class="font-display font-extrabold text-lg text-stone-800 mt-0.5">Esvaziar a pia</h3>
+        <h3 id="runningTimerTitle" class="font-extrabold text-lg text-stone-800 mt-0.5">Esvaziar a pia</h3>
       </div>
 
       <div id="runningTimerDisplayBox" class="py-6 rounded-3xl bg-white border border-cream-300">
@@ -569,49 +851,47 @@
           Cancelar
         </button>
         <button type="button" onclick="finishSilentTimer()"
-          class="flex-2 py-3 px-5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-xs shadow-md">
+          class="flex-1 py-3 px-4 rounded-2xl bg-sage-600 text-white font-extrabold text-xs shadow-md">
           ✓ Concluir (+15 ⭐)
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL MODO VISITA CHEGANDO -->
-  <div id="guestModeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 backdrop-blur-xs p-0 sm:p-4">
+  <!-- MODAL 5: MODO VISITA CHEGANDO -->
+  <div id="guestModeModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-stone-900/50 p-0 sm:p-4">
     <div class="bg-cream-50 w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl border border-cream-300 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <span class="text-2xl">🏃‍♀️</span>
           <div>
-            <h3 class="font-display font-extrabold text-lg text-stone-800">Modo Visita Chegando!</h3>
+            <h3 class="font-extrabold text-lg text-stone-800">Modo Visita Chegando!</h3>
             <p class="text-xs text-stone-500">Sprint turbo de 30 min silencioso • +15 ⭐ por tarefa</p>
           </div>
         </div>
-        <button type="button" onclick="closeModal('guestModeModal')" class="p-2 rounded-xl bg-cream-200 text-stone-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button type="button" onclick="closeModal('guestModeModal')" class="p-2 rounded-xl bg-cream-200 text-stone-700 font-bold">✕</button>
       </div>
 
-      <div class="bg-terracotta-50 border border-terracotta-500/25 rounded-2xl p-3.5 text-xs text-stone-700 leading-relaxed">
+      <div class="bg-terracotta-50 border border-terracotta-500/30 rounded-2xl p-3.5 text-xs text-stone-700 leading-relaxed">
         Sabe aquela energia mágica quando alguém avisa que tá chegando em meia hora? Ative o sprint de <b>30 minutos</b> para dar aquela geral rápida no que aparece mais!
       </div>
 
       <div>
-        <p class="text-xs font-extrabold text-stone-700 mb-2">Quer adicionar alvos relâmpago na lista agora?</p>
+        <p class="text-xs font-extrabold text-stone-700 mb-2">Alvos relâmpago para adicionar agora:</p>
         <div id="guestModeChecklist" class="space-y-1.5"></div>
       </div>
 
       <button type="button" onclick="activateGuestMode()"
-        class="w-full py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-extrabold text-sm shadow-md transition active:scale-98">
+        class="w-full py-3.5 rounded-2xl bg-terracotta-500 text-white font-extrabold text-sm shadow-md active:scale-98">
         🚀 Ativar Sprint de 30 minutos!
       </button>
     </div>
   </div>
 
-  <!-- MODAL NOVO MOMENTO PERSONALIZADO -->
-  <div id="customContextModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/40 backdrop-blur-xs p-4">
+  <!-- MODAL 6: NOVO MOMENTO -->
+  <div id="customContextModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 p-4">
     <div class="bg-cream-50 w-full max-w-xs rounded-3xl p-5 shadow-xl border border-cream-300 space-y-3.5">
-      <h3 class="font-display font-extrabold text-base text-stone-800">Novo momento do dia</h3>
+      <h3 class="font-extrabold text-base text-stone-800">Novo momento do dia</h3>
       <form onsubmit="saveCustomContext(event)" class="space-y-3">
         <input type="text" id="customContextName" required placeholder="Ex: Depois da soneca da tarde"
           class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-cream-300 text-sm" />
@@ -627,10 +907,10 @@
     </div>
   </div>
 
-  <!-- MODAL SOBREPOSIÇÃO: SACOLEJO ANTI-REELS (30 MIN ACUMULADOS) -->
-  <div id="reelsShakeOverlayModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-stone-950/85 backdrop-blur-md p-4">
+  <!-- MODAL 7: SACOLEJO ANTI-REELS -->
+  <div id="reelsShakeOverlayModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-950/85 p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl border-2 border-red-400 text-center space-y-4">
-      <div class="w-16 h-16 mx-auto rounded-3xl bg-red-100 text-red-600 flex items-center justify-center text-3xl animate-bounce">
+      <div class="w-16 h-16 mx-auto rounded-3xl bg-red-100 text-red-600 flex items-center justify-center text-3xl">
         🛑
       </div>
 
@@ -638,7 +918,7 @@
         <span id="shakeOverlayBadge" class="inline-block px-3 py-1 rounded-full bg-red-100 text-red-700 text-[11px] font-extrabold uppercase tracking-wider">
           30 min acumulados hoje • Instagram
         </span>
-        <h3 id="shakeOverlayTitle" class="font-display font-extrabold text-xl text-stone-900 leading-snug pt-1">
+        <h3 id="shakeOverlayTitle" class="font-extrabold text-xl text-stone-900 leading-snug pt-1">
           Você já perdeu 30 minutos no Instagram.
         </h3>
         <p class="text-sm font-bold text-stone-700">
@@ -648,11 +928,11 @@
 
       <div id="shakeOverlayButtons" class="grid grid-cols-2 gap-2.5 pt-2">
         <button type="button" onclick="answerReelsShake(true)"
-          class="py-3.5 px-3 rounded-2xl bg-sage-100 hover:bg-sage-200 text-sage-800 border border-sage-300 font-extrabold text-xs transition active:scale-95">
+          class="py-3.5 px-3 rounded-2xl bg-sage-100 text-sage-800 border border-sage-300 font-extrabold text-xs">
           Sim, foi útil
         </button>
         <button type="button" onclick="answerReelsShake(false)"
-          class="py-3.5 px-3 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs shadow-md transition active:scale-95">
+          class="py-3.5 px-3 rounded-2xl bg-red-600 text-white font-extrabold text-xs shadow-md">
           Não, só rolei
         </button>
       </div>
@@ -661,31 +941,26 @@
     </div>
   </div>
 
-  <!-- TOAST FLUTUANTE COM BOTÃO DESFAZER -->
-  <div id="toastContainer" class="fixed top-20 inset-x-0 z-50 flex justify-center pointer-events-none px-4"></div>
-
-  <!-- MODAL CONTA NUVEM PRIVADA (E-MAIL E SENHA) -->
-  <div id="cloudAccountModal" class="fixed inset-0 z-[65] hidden items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4">
+  <!-- MODAL 8: CONTA NUVEM PRIVADA (E-MAIL E SENHA) -->
+  <div id="cloudAccountModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-stone-900/50 p-4">
     <div class="bg-cream-50 w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-cream-300 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center">
-            <i data-lucide="cloud" class="w-4 h-4"></i>
+            <svg class="w-4 h-4 text-sage-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
           </div>
           <div>
-            <h3 class="font-display font-extrabold text-base text-stone-800">Backup na Nuvem</h3>
-            <p class="text-[11px] text-stone-500">Salva seu progresso fora do celular</p>
+            <h3 class="font-extrabold text-base text-stone-800">Backup na Nuvem</h3>
+            <p class="text-[11px] text-stone-500">Gaveta privada (não mexe na Agenda)</p>
           </div>
         </div>
-        <button type="button" onclick="closeModal('cloudAccountModal')" class="p-1.5 rounded-xl bg-cream-200 text-stone-600">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button type="button" onclick="closeModal('cloudAccountModal')" class="p-2 rounded-xl bg-cream-200 text-stone-700 font-bold">✕</button>
       </div>
 
       <div id="cloudLoggedInView" class="hidden space-y-3">
         <div class="bg-sage-50 border border-sage-200 rounded-2xl p-3.5 space-y-1">
           <div class="flex items-center gap-1.5 text-sage-800 font-extrabold text-xs">
-            <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
+            <span class="w-2 h-2 rounded-full bg-sage-500"></span>
             <span>Sincronização Ativa</span>
           </div>
           <p id="cloudUserEmailText" class="text-xs text-stone-700 font-medium break-all"></p>
@@ -693,48 +968,51 @@
         </div>
 
         <button type="button" onclick="forceSyncNow()"
-          class="w-full py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-bold text-xs transition">
+          class="w-full py-2.5 rounded-xl bg-sage-600 text-white font-bold text-xs">
           Sincronizar agora
         </button>
 
         <button type="button" onclick="logoutCloudAccount()"
-          class="w-full py-2 rounded-xl bg-cream-200 hover:bg-red-100 hover:text-red-700 text-stone-600 font-bold text-xs transition">
+          class="w-full py-2 rounded-xl bg-cream-200 text-stone-600 font-bold text-xs">
           Sair da conta
         </button>
       </div>
 
       <form id="cloudAuthForm" onsubmit="handleCloudAuthSubmit(event)" class="space-y-3">
         <p class="text-xs text-stone-600 leading-relaxed">
-          Entre com seu e-mail para guardar suas microtarefas e estrelas na nuvem (não altera sua Agenda nem Tarefas do Google).
+          Entre com seu e-mail e crie uma senha para sincronizar suas tarefas na nuvem e nunca perder nada ao trocar de celular:
         </p>
 
         <div>
           <label class="block text-[11px] font-bold text-stone-600 mb-1">Seu E-mail</label>
           <input type="email" id="cloudEmailInput" required placeholder="voce@exemplo.com"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-stone-800 focus:outline-none focus:border-sage-500">
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-stone-800" />
         </div>
 
         <div>
           <label class="block text-[11px] font-bold text-stone-600 mb-1">Senha (mín. 6 caracteres)</label>
           <input type="password" id="cloudPasswordInput" required minlength="6" placeholder="••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-stone-800 focus:outline-none focus:border-sage-500">
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-cream-300 text-sm text-stone-800" />
         </div>
 
         <p id="cloudAuthError" class="hidden text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></p>
 
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="submit" data-mode="login" onclick="window._cloudAuthMode='login'"
-            class="py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-extrabold text-xs transition">
+          <button type="submit" onclick="window._cloudAuthMode='login'"
+            class="py-2.5 rounded-xl bg-sage-600 text-white font-extrabold text-xs">
             Entrar
           </button>
-          <button type="submit" data-mode="register" onclick="window._cloudAuthMode='register'"
-            class="py-2.5 rounded-xl bg-cream-200 hover:bg-cream-300 text-stone-800 font-extrabold text-xs transition">
+          <button type="submit" onclick="window._cloudAuthMode='register'"
+            class="py-2.5 rounded-xl bg-cream-200 text-stone-800 font-extrabold text-xs">
             Criar Conta
           </button>
         </div>
       </form>
     </div>
   </div>
+
+  <!-- TOAST FLUTUANTE COM DESFAZER -->
+  <div id="toastContainer" class="fixed top-20 inset-x-0 z-50 flex justify-center pointer-events-none px-4"></div>
 
   <!-- SDK FIREBASE -->
   <script type="module">
@@ -743,12 +1021,13 @@
     import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const FIREBASE_CONFIG = {
-      apiKey: "COLE_SUA_API_KEY_AQUI",
-      authDomain: "COLE_SEU_AUTH_DOMAIN_AQUI",
-      projectId: "COLE_SEU_PROJECT_ID_AQUI",
-      storageBucket: "COLE_SEU_STORAGE_BUCKET_AQUI",
-      messagingSenderId: "COLE_SEU_SENDER_ID_AQUI",
-      appId: "COLE_SEU_APP_ID_AQUI"
+      apiKey: "AIzaSyBAHcjdlBAuS8UrE3QJt-yGIfDuelDtdcI",
+      authDomain: "rotina-leve-eedaf.firebaseapp.com",
+      projectId: "rotina-leve-eedaf",
+      storageBucket: "rotina-leve-eedaf.firebasestorage.app",
+      messagingSenderId: "822451873631",
+      appId: "1:822451873631:web:79f485e269f7961328f8ea",
+      measurementId: "G-1KT65C3VSG"
     };
 
     let fbAuth = null;
@@ -788,7 +1067,7 @@
       if (!iconEl || !labelEl) return;
 
       if (currentCloudUser) {
-        iconEl.classList.remove('text-stone-500');
+        iconEl.classList.remove('text-stone-600');
         iconEl.classList.add('text-sage-600');
         labelEl.textContent = 'Salvo';
         if (loggedInView && authForm && emailText) {
@@ -797,7 +1076,7 @@
           emailText.textContent = currentCloudUser.email;
         }
       } else {
-        iconEl.classList.add('text-stone-500');
+        iconEl.classList.add('text-stone-600');
         iconEl.classList.remove('text-sage-600');
         labelEl.textContent = 'Nuvem';
         if (loggedInView && authForm) {
@@ -815,7 +1094,7 @@
         if (snap.exists()) {
           const cloudPayload = snap.data();
           if (cloudPayload && cloudPayload.appState) {
-            localStorage.setItem('rotina_leve_mvp_v3', JSON.stringify(cloudPayload.appState));
+            localStorage.setItem('rotina_leve_mvp_v7', JSON.stringify(cloudPayload.appState));
             if (cloudPayload.socialState) {
               localStorage.setItem('rotina_leve_social_daily_v1', JSON.stringify(cloudPayload.socialState));
             }
@@ -836,7 +1115,7 @@
     async function pushDataToCloud() {
       if (!fbDb || !currentCloudUser) return;
       try {
-        const rawApp = localStorage.getItem('rotina_leve_mvp_v3');
+        const rawApp = localStorage.getItem('rotina_leve_mvp_v7');
         const rawSocial = localStorage.getItem('rotina_leve_social_daily_v1');
         if (!rawApp) return;
 
@@ -869,11 +1148,7 @@
       updateCloudUI();
       const errBox = document.getElementById('cloudAuthError');
       if (errBox) errBox.classList.add('hidden');
-      const modal = document.getElementById('cloudAccountModal');
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-      }
+      openModal('cloudAccountModal');
     };
 
     window.handleCloudAuthSubmit = async function(e) {
@@ -882,7 +1157,7 @@
       errBox.classList.add('hidden');
 
       if (!isFirebaseConfigured() || !fbAuth) {
-        errBox.textContent = "As chaves do Firebase ainda não foram coladas no arquivo www/index.html.";
+        errBox.textContent = "Erro ao iniciar o serviço de nuvem. Tente novamente.";
         errBox.classList.remove('hidden');
         return;
       }
@@ -906,6 +1181,7 @@
         if (err.code === 'auth/email-already-in-use') msg = "Este e-mail já tem conta. Clique em 'Entrar'.";
         if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') msg = "E-mail ou senha incorretos.";
         if (err.code === 'auth/weak-password') msg = "Use uma senha com pelo menos 6 caracteres.";
+        if (err.code === 'auth/operation-not-allowed') msg = "Ative o provedor E-mail/Senha no menu Authentication do Firebase!";
         errBox.textContent = msg;
         errBox.classList.remove('hidden');
       }
@@ -934,6 +1210,32 @@
       { id: 'tomorrow', label: 'Amanhã', emoji: '📅' }
     ];
 
+    const WEEK_DAYS = [
+      { id: 'seg', short: 'Seg', label: 'Segunda' },
+      { id: 'ter', short: 'Ter', label: 'Terça' },
+      { id: 'qua', short: 'Qua', label: 'Quarta' },
+      { id: 'qui', short: 'Qui', label: 'Quinta' },
+      { id: 'sex', short: 'Sex', label: 'Sexta' },
+      { id: 'sab', short: 'Sáb', label: 'Sábado' },
+      { id: 'dom', short: 'Dom', label: 'Domingo' }
+    ];
+
+    const DEFAULT_SUNDAY_PREP = [
+      { id: 'sp1', text: 'Cozinhar feijão da semana e porcionar', done: false },
+      { id: 'sp2', text: 'Temperar / assar carnes ou desfiar frango', done: false },
+      { id: 'sp3', text: 'Higienizar folhas e picar legumes', done: false }
+    ];
+
+    const DEFAULT_WEEK_MENU = {
+      seg: { lunch: 'Arroz, feijão, frango assado e salada', dinner: 'Sopa de legumes ou omelete leve', snacks: 'Frutas picadas' },
+      ter: { lunch: 'Arroz, feijão, carne moída refogada', dinner: 'Restinho do almoço / panqueca', snacks: 'Iogurte e banana' },
+      qua: { lunch: 'Macarrão ao molho caseiro com carne', dinner: 'Sanduíche natural ou caldo', snacks: 'Maçã e biscoito' },
+      qui: { lunch: 'Arroz, feijão, filé de frango grelhado', dinner: 'Arroz de forno rápido', snacks: 'Mamão / frutas' },
+      sex: { lunch: 'Strogonoff de frango com arroz', dinner: 'Lanche livre em família', snacks: 'Frutas da estação' },
+      sab: { lunch: 'Almoço especial de sábado', dinner: 'Lanche leve / pizza', snacks: '' },
+      dom: { lunch: 'Almoço de domingo + preparo da semana', dinner: 'Caldo / lanche leve', snacks: '' }
+    };
+
     const QUICK_DONE_CHIPS = [
       'Esvaziei a cuba da pia',
       'Guardei louça seca',
@@ -944,6 +1246,38 @@
       'Bebi água / me cuidei'
     ];
 
+    const FREQUENT_CATALOG_PRESETS = [
+      { title: 'Tirar os lixos', estMinutes: 5, context: 'before_coffee' },
+      { title: 'Lavar louça acumulada', estMinutes: 30, context: 'after_coffee' },
+      { title: 'Guardar louça', estMinutes: 10, context: 'after_coffee' },
+      { title: 'Limpar a pia', estMinutes: 5, context: 'after_coffee' },
+      { title: 'Limpar o fogão', estMinutes: 10, context: 'afternoon' },
+      { title: 'Limpar a mesa', estMinutes: 5, context: 'afternoon' },
+      { title: 'Limpar grelhas e bicos do fogão', estMinutes: 10, context: 'afternoon' },
+      { title: 'Encher os potes de mantimentos', estMinutes: 5, context: 'afternoon' },
+      { title: 'Esvaziar a cuba da pia', estMinutes: 5, context: 'before_coffee' },
+      { title: 'Botar roupa pra lavar', estMinutes: 5, context: 'before_coffee' },
+      { title: 'Estender roupa', estMinutes: 10, context: 'after_coffee' },
+      { title: 'Recolher roupas', estMinutes: 5, context: 'afternoon' },
+      { title: 'Livrar superfícies', estMinutes: 5, context: 'helena_awake' },
+      { title: 'Juntar brinquedos e arrumar o sofá', estMinutes: 10, context: 'helena_awake' }
+    ];
+
+    const DEFAULT_MARKET_ITEMS = [
+      { id: 'm1', name: 'Leite', qty: '2 cx', category: '🥛 Geladeira & Frios', checked: false },
+      { id: 'm2', name: 'Banana / frutas da semana', qty: '', category: '🥦 Hortifruti', checked: false },
+      { id: 'm3', name: 'Arroz e feijão', qty: '', category: '🍚 Despensa', checked: false },
+      { id: 'm4', name: 'Fralda e lenço umedecido Helena', qty: '', category: '👶 Helena & Higiene', checked: false },
+      { id: 'm5', name: 'Detergente e esponja', qty: '', category: '🧼 Limpeza & Casa', checked: false }
+    ];
+
+    const DEFAULT_HEART_REMINDERS = [
+      { id: 'hr1', text: 'Você já abraçou a Helena hoje sem pressa de soltar?', timesPerDay: 2, active: true },
+      { id: 'hr2', text: 'Você já agradeceu a Deus hoje pela família linda que você tem?', timesPerDay: 1, active: true },
+      { id: 'hr3', text: 'Você já tirou 5 minutinhos para conversar com Deus hoje?', timesPerDay: 1, active: true },
+      { id: 'hr4', text: 'Lembrete do coração: eu tenho muita sorte de ter essa família e um marido maravilhoso.', timesPerDay: 1, active: true }
+    ];
+
     const GUEST_MODE_TARGETS = [
       'Sumir com a louça da pia',
       'Juntar brinquedos e bagunça da sala no cesto',
@@ -952,7 +1286,7 @@
       'Ajeitar almofadas e manta do sofá'
     ];
 
-    const STORAGE_KEY = 'rotina_leve_mvp_v3';
+    const STORAGE_KEY = 'rotina_leve_mvp_v7';
     const SOCIAL_TRACK_KEY = 'rotina_leve_social_daily_v1';
 
     const MONITORED_SOCIAL_APPS = [
@@ -981,10 +1315,6 @@
       {
         headline: '🤍 Seu tempo vale muito mais que esse rolo infinito. Fecha sem dó e vai descansar os olhos ou fazer algo por você.',
         subtext: 'Sair no meio de um vídeo é o superpoder de quem manda no próprio tempo.'
-      },
-      {
-        headline: '⚡ Imagina que vai chegar visita em 10 minutos! Fecha o app agora e dá só uma olhada ao redor.',
-        subtext: 'Você vai agradecer a si mesma mais tarde por ter parado exatamente neste minuto.'
       }
     ];
 
@@ -1002,12 +1332,13 @@
     function formatDisplayDate(dateStr) {
       if (!dateStr) return 'Hoje';
       const today = getTodayDateStr();
+      const yesterday = getOffsetDateStr(-1);
       const tomorrow = getOffsetDateStr(1);
       if (dateStr === today) return 'Hoje';
+      if (dateStr === yesterday) return 'Ontem';
       if (dateStr === tomorrow) return 'Amanhã';
       const parts = dateStr.split('-');
-      if (parts.length !== 3) return dateStr;
-      return `${parts[2]}/${parts[1]}`;
+      return parts.length === 3 ? `${parts[2]}/${parts[1]}` : dateStr;
     }
 
     function getNowTimeStr() {
@@ -1015,24 +1346,43 @@
       return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
     }
 
-    function getFutureTimeStr(minutesAhead) {
-      const d = new Date(Date.now() + minutesAhead * 60000);
-      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    function formatMinutesBadge(mins) {
+      const m = Number(mins);
+      if (!m || m <= 0) return '';
+      if (m >= 60 && m % 60 === 0) {
+        const h = m / 60;
+        return `${h} ${h === 1 ? 'hora' : 'horas'}`;
+      }
+      return `${m} min`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     let state = loadState();
     let activeTab = 'hoje';
     let selectedContextFilter = 'all';
+    let selectedWeekDay = getCurrentWeekDayId();
     let recentlyCompletedIds = new Set();
     let dismissedSirenIds = new Set();
     let triggeredAutoAlerts = new Set();
-
     let lastUndoSnapshot = null;
     let guestModeTimerInterval = null;
     let silentTimerInterval = null;
     let silentTimerSecondsElapsed = 0;
     let silentTimerTargetSeconds = 0;
     let silentTimerTitle = '';
+
+    function getCurrentWeekDayId() {
+      const map = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sab'];
+      return map[new Date().getDay()] || 'seg';
+    }
 
     function loadState() {
       const today = getTodayDateStr();
@@ -1042,96 +1392,78 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && Array.isArray(parsed.tasks)) {
-            if (!parsed.historyByDate) parsed.historyByDate = { [yesterday]: 2 };
+            if (!parsed.historyByDate) parsed.historyByDate = { [yesterday]: 8 };
+            if (!parsed.contexts) parsed.contexts = [...DEFAULT_CONTEXTS];
+            if (!Array.isArray(parsed.marketItems)) parsed.marketItems = [...DEFAULT_MARKET_ITEMS];
+            if (!Array.isArray(parsed.notes)) parsed.notes = [];
+            if (!Array.isArray(parsed.sundayPrep)) parsed.sundayPrep = [...DEFAULT_SUNDAY_PREP];
+            if (!parsed.weekMenu) parsed.weekMenu = JSON.parse(JSON.stringify(DEFAULT_WEEK_MENU));
+            if (!parsed.water) parsed.water = { date: today, currentMl: 0, goalMl: 2000, reminderIntervalMin: 120 };
+            if (parsed.water.date !== today) {
+              parsed.water.date = today;
+              parsed.water.currentMl = 0;
+            }
             return parsed;
           }
         }
       } catch (e) {}
 
       return {
-        stars: 20,
+        stars: 80,
         contexts: [...DEFAULT_CONTEXTS],
-        historyByDate: { [yesterday]: 2 },
+        historyByDate: { [yesterday]: 8, [today]: 0 },
         guestMode: { active: false, endTimeMs: 0 },
-        tasks: [
+        heartReminders: [...DEFAULT_HEART_REMINDERS],
+        marketItems: [...DEFAULT_MARKET_ITEMS],
+        sundayPrep: [...DEFAULT_SUNDAY_PREP],
+        weekMenu: JSON.parse(JSON.stringify(DEFAULT_WEEK_MENU)),
+        notes: [
           {
-            id: 't1',
-            title: 'Botar o feijão para cozinhar',
-            priority: 'urgent',
-            context: 'before_coffee',
+            id: 'note_welcome',
+            text: 'Ideia de vídeo: mostrar como eu adianto o feijão e as carnes no domingo para ganhar tempo na semana.',
             date: today,
-            time: getFutureTimeStr(30),
-            done: false,
-            doneAt: null
-          },
-          {
-            id: 't2',
-            title: 'Esvaziar a cuba da pia (só o que já escorreu)',
-            priority: 'important',
-            context: 'after_coffee',
-            date: today,
-            time: '',
-            done: false,
-            doneAt: null
-          },
-          {
-            id: 't3',
-            title: 'Estender a roupa da máquina',
-            priority: 'normal',
-            context: 'helena_sleeping',
-            date: today,
-            time: '',
-            done: false,
-            doneAt: null
-          },
-          {
-            id: 't4',
-            title: 'Lavei a louça do café e limpei a bancada',
-            priority: 'normal',
-            context: 'before_coffee',
-            date: today,
-            time: '',
-            done: true,
-            doneAt: '08:15'
+            time: getNowTimeStr()
           }
+        ],
+        water: {
+          date: today,
+          currentMl: 0,
+          goalMl: 2000,
+          reminderIntervalMin: 120
+        },
+        tasks: [
+          { id: 'yest_1', title: 'Tirar os lixos', priority: 'normal', context: 'before_coffee', date: yesterday, time: '', estMinutes: 5, done: true, doneAt: 'Ontem' },
+          { id: 'yest_2', title: 'Lavar louça acumulada', priority: 'important', context: 'after_coffee', date: yesterday, time: '', estMinutes: 120, done: true, doneAt: 'Ontem' },
+          { id: 'yest_3', title: 'Guardar louça', priority: 'normal', context: 'after_coffee', date: yesterday, time: '', estMinutes: 10, done: true, doneAt: 'Ontem' },
+          { id: 'yest_4', title: 'Limpar a pia', priority: 'normal', context: 'after_coffee', date: yesterday, time: '', estMinutes: 5, done: true, doneAt: 'Ontem' },
+          { id: 'yest_5', title: 'Limpar o fogão', priority: 'normal', context: 'afternoon', date: yesterday, time: '', estMinutes: 10, done: true, doneAt: 'Ontem' },
+          { id: 'yest_6', title: 'Limpar a mesa', priority: 'normal', context: 'afternoon', date: yesterday, time: '', estMinutes: 5, done: true, doneAt: 'Ontem' },
+          { id: 'yest_7', title: 'Limpar grelhas e bicos do fogão', priority: 'normal', context: 'afternoon', date: yesterday, time: '', estMinutes: 10, done: true, doneAt: 'Ontem' },
+          { id: 'yest_8', title: 'Encher os potes de mantimentos', priority: 'normal', context: 'afternoon', date: yesterday, time: '', estMinutes: 5, done: true, doneAt: 'Ontem' },
+
+          { id: 'pend_1', title: 'Organizar armário', priority: 'normal', context: 'helena_sleeping', date: today, time: '', estMinutes: 10, done: false, doneAt: null },
+          { id: 'pend_2', title: 'Desocupar potes e panelas da geladeira', priority: 'important', context: 'after_coffee', date: today, time: '', estMinutes: 5, done: false, doneAt: null },
+          { id: 'pend_3', title: 'Limpar o banheiro de visitas', priority: 'important', context: 'helena_sleeping', date: today, time: '', estMinutes: 20, done: false, doneAt: null },
+          { id: 'pend_4', title: 'Botar roupa pra lavar', priority: 'important', context: 'before_coffee', date: today, time: '', estMinutes: 5, done: false, doneAt: null },
+          { id: 'pend_5', title: 'Estender roupa', priority: 'normal', context: 'after_coffee', date: today, time: '', estMinutes: 10, done: false, doneAt: null },
+          { id: 'pend_6', title: 'Recolher roupas', priority: 'normal', context: 'afternoon', date: today, time: '', estMinutes: 5, done: false, doneAt: null },
+          { id: 'pend_7', title: 'Separar roupas que não servem', priority: 'normal', context: 'helena_sleeping', date: today, time: '', estMinutes: 15, done: false, doneAt: null },
+          { id: 'pend_8', title: 'Livrar superfícies', priority: 'important', context: 'helena_awake', date: today, time: '', estMinutes: 5, done: false, doneAt: null },
+          { id: 'pend_9', title: 'Juntar brinquedos e arrumar o sofá', priority: 'normal', context: 'helena_awake', date: today, time: '', estMinutes: 10, done: false, doneAt: null },
+          { id: 'pend_10', title: 'Separar coisas para jogar fora ou doar (brinquedos, roupas, sapatos)', priority: 'normal', context: 'tomorrow', date: today, time: '', estMinutes: 20, done: false, doneAt: null }
         ]
       };
     }
 
     function saveState() {
       const today = getTodayDateStr();
-      const completedToday = state.tasks.filter(t => t.done && (!t.date || t.date === today)).length;
+      const completedToday = state.tasks.filter(t => t.done && t.date === today).length;
       if (!state.historyByDate) state.historyByDate = {};
       state.historyByDate[today] = completedToday;
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {}
       syncAllNativeReminders();
-    }
-
-    function renderIcons() {
-      if (typeof lucide !== 'undefined' && lucide.createIcons) {
-        lucide.createIcons();
-      }
-    }
-
-    function switchTab(tab) {
-      activeTab = tab;
-      ['hoje', 'meudia', 'ritmo'].forEach(t => {
-        const viewEl = document.getElementById(`view-${t}`);
-        const btnEl = document.getElementById(`tab-${t}`);
-        if (!viewEl || !btnEl) return;
-        if (t === tab) {
-          viewEl.classList.remove('hidden');
-          btnEl.classList.add('bg-white', 'text-stone-800', 'shadow-2xs', 'font-extrabold');
-          btnEl.classList.remove('text-stone-600', 'font-bold');
-        } else {
-          viewEl.classList.add('hidden');
-          btnEl.classList.remove('bg-white', 'text-stone-800', 'shadow-2xs', 'font-extrabold');
-          btnEl.classList.add('text-stone-600', 'font-bold');
-        }
-      });
-      renderAll();
     }
 
     function openModal(id) {
@@ -1150,24 +1482,66 @@
       }
     }
 
+    function switchTab(tab) {
+      activeTab = tab;
+      ['hoje', 'cardapio', 'notas', 'mercado', 'meudia', 'coracao', 'ritmo'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tab-${t}`);
+        if (!viewEl || !btnEl) return;
+        if (t === tab) {
+          viewEl.classList.remove('hidden');
+          btnEl.classList.add('bg-white', 'text-stone-800', 'shadow-xs', 'font-extrabold');
+          btnEl.classList.remove('text-stone-600', 'font-bold');
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.classList.remove('bg-white', 'text-stone-800', 'shadow-xs', 'font-extrabold');
+          btnEl.classList.add('text-stone-600', 'font-bold');
+        }
+      });
+      renderAll();
+    }
+
+    function enterDistractionFreeNotes() {
+      const screen = document.getElementById('distractionFreeNotesScreen');
+      if (!screen) return;
+      screen.classList.remove('hidden');
+      screen.classList.add('flex');
+      renderNotesList('focusNotesListContainer', '');
+      setTimeout(() => {
+        const inp = document.getElementById('focusNoteInput');
+        if (inp) inp.focus();
+      }, 120);
+    }
+
+    function exitDistractionFreeNotes() {
+      const screen = document.getElementById('distractionFreeNotesScreen');
+      if (!screen) return;
+      screen.classList.add('hidden');
+      screen.classList.remove('flex');
+      if (window.location.search.includes('notas')) {
+        try {
+          window.history.replaceState({}, '', window.location.pathname);
+        } catch (e) {}
+      }
+      renderAll();
+    }
+
     function showToast(msg, enableUndo = false) {
       const container = document.getElementById('toastContainer');
       if (!container) return;
       container.innerHTML = `
-        <div class="pointer-events-auto bg-stone-900/95 backdrop-blur-md text-white text-xs font-bold pl-4 pr-2.5 py-2.5 rounded-2xl shadow-xl border border-stone-700 flex items-center gap-3 silent-popup-enter">
+        <div class="pointer-events-auto bg-stone-900 text-white text-xs font-bold pl-4 pr-2.5 py-2.5 rounded-2xl shadow-xl border border-stone-700 flex items-center gap-3 silent-popup-enter">
           <span>${escapeHtml(msg)}</span>
           ${enableUndo && lastUndoSnapshot ? `
             <button type="button" onclick="undoLastAction()"
-              class="px-2.5 py-1 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-600 text-stone-950 font-extrabold text-[11px] shrink-0 transition active:scale-95">
+              class="px-2.5 py-1 rounded-xl bg-amberwarm-500 text-stone-950 font-extrabold text-[11px] shrink-0">
               Desfazer
             </button>
           ` : ''}
         </div>
       `;
       clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => {
-        container.innerHTML = '';
-      }, enableUndo ? 5200 : 2800);
+      window._toastTimer = setTimeout(() => { container.innerHTML = ''; }, enableUndo ? 5200 : 2800);
     }
 
     function saveUndoSnapshot(label) {
@@ -1178,7 +1552,7 @@
       };
     }
 
-    window.undoLastAction = function() {
+    function undoLastAction() {
       if (!lastUndoSnapshot) return;
       state.stars = lastUndoSnapshot.stars;
       state.tasks = lastUndoSnapshot.tasks;
@@ -1186,21 +1560,20 @@
       lastUndoSnapshot = null;
       saveState();
       renderAll();
-      const container = document.getElementById('toastContainer');
-      if (container) container.innerHTML = '';
+      document.getElementById('toastContainer').innerHTML = '';
       showToast('↩️ Ação desfeita!', false);
-    };
+    }
 
     function spawnConfetti(x, y) {
       const colors = ['#4D8B6F', '#D96B43', '#F59E0B', '#10B981', '#F43F5E'];
-      for (let i = 0; i < 14; i++) {
+      for (let i = 0; i < 12; i++) {
         const piece = document.createElement('div');
         piece.className = 'confetti-piece';
         piece.style.left = `${x}px`;
         piece.style.top = `${y}px`;
         piece.style.backgroundColor = colors[i % colors.length];
-        const angle = (Math.PI * 2 * i) / 14;
-        const dist = 36 + Math.random() * 44;
+        const angle = (Math.PI * 2 * i) / 12;
+        const dist = 36 + Math.random() * 40;
         piece.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
         piece.style.setProperty('--dy', `${Math.sin(angle) * dist - 18}px`);
         document.body.appendChild(piece);
@@ -1212,11 +1585,16 @@
       renderHeaderStats();
       renderGuestModeBanner();
       renderSirenBanner();
+      renderWaterTrackerCard();
       renderContextFilterBar();
       renderTaskList();
+      renderCardapioTab();
+      renderNotesList('tabNotesListContainer', document.getElementById('tabNotesSearchInput')?.value || '');
+      renderNotesList('focusNotesListContainer', document.getElementById('focusNotesSearchInput')?.value || '');
+      renderMarketList();
       renderMeuDia();
+      renderHeartReminders();
       renderRitmoETela();
-      renderIcons();
     }
 
     function renderHeaderStats() {
@@ -1234,8 +1612,586 @@
       document.getElementById('progressBarFill').style.width = `${pct}%`;
 
       const pendingCount = state.tasks.filter(t => !t.done).length;
+      const marketPending = (state.marketItems || []).filter(m => !m.checked).length;
       document.getElementById('tabHojeCount').textContent = pendingCount > 0 ? `(${pendingCount})` : '';
+      document.getElementById('tabMercadoCount').textContent = marketPending > 0 ? `(${marketPending})` : '';
       document.getElementById('tabMeuDiaCount').textContent = doneToday > 0 ? `(${doneToday})` : '';
+    }
+
+    function ensureWaterState() {
+      const today = getTodayDateStr();
+      if (!state.water) {
+        state.water = { date: today, currentMl: 0, goalMl: 2000, reminderIntervalMin: 120 };
+      }
+      if (state.water.date !== today) {
+        state.water.date = today;
+        state.water.currentMl = 0;
+      }
+    }
+
+    function renderWaterTrackerCard() {
+      ensureWaterState();
+      const card = document.getElementById('waterTrackerCard');
+      if (!card) return;
+
+      const { currentMl, goalMl, reminderIntervalMin } = state.water;
+      const pct = goalMl > 0 ? Math.min(100, Math.round((currentMl / goalMl) * 100)) : 0;
+      const hitGoal = currentMl >= goalMl;
+
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">💧</span>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-extrabold text-sky-950">Água hoje: ${currentMl} / ${goalMl} ml</span>
+                ${hitGoal ? '<span class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500 text-white">Meta batida! 🎉</span>' : ''}
+              </div>
+              <p class="text-[10px] font-semibold text-sky-700">
+                ${reminderIntervalMin > 0 ? `Lembrete silencioso a cada ${reminderIntervalMin >= 60 ? (reminderIntervalMin / 60) + 'h' : reminderIntervalMin + 'm'}` : 'Toque para registrar cada copo'}
+              </p>
+            </div>
+          </div>
+          <button type="button" onclick="openWaterSettingsModal()"
+            class="px-2.5 py-1 rounded-xl bg-white border border-sky-200 text-sky-800 text-[10px] font-extrabold shrink-0">
+            ⚙️ Meta
+          </button>
+        </div>
+
+        <div class="w-full h-2 bg-sky-200/70 rounded-full overflow-hidden">
+          <div class="h-full ${hitGoal ? 'bg-emerald-500' : 'bg-sky-500'} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="addWaterIntake(200)"
+            class="py-1.5 px-2 rounded-xl bg-white border border-sky-200 text-sky-900 font-extrabold text-[11px] active:scale-95">
+            +200 ml 🥛
+          </button>
+          <button type="button" onclick="addWaterIntake(300)"
+            class="py-1.5 px-2 rounded-xl bg-white border border-sky-200 text-sky-900 font-extrabold text-[11px] active:scale-95">
+            +300 ml 🥤
+          </button>
+          <button type="button" onclick="addWaterIntake(500)"
+            class="py-1.5 px-2 rounded-xl bg-sky-600 text-white font-extrabold text-[11px] active:scale-95">
+            +500 ml 🍶
+          </button>
+        </div>
+      `;
+    }
+
+    function addWaterIntake(ml) {
+      ensureWaterState();
+      const wasBelowGoal = state.water.currentMl < state.water.goalMl;
+      state.water.currentMl += ml;
+      const hitGoalNow = wasBelowGoal && state.water.currentMl >= state.water.goalMl;
+      if (hitGoalNow) {
+        state.stars = (state.stars || 0) + 15;
+        showToast(`💧🎉 Meta de água batida (${state.water.currentMl} ml)! +15 ⭐`);
+      } else {
+        showToast(`💧 +${ml} ml registrados (${state.water.currentMl}/${state.water.goalMl} ml)`);
+      }
+      saveState();
+      renderAll();
+    }
+
+    function openWaterSettingsModal() {
+      ensureWaterState();
+      document.getElementById('waterGoalInput').value = state.water.goalMl || 2000;
+      document.getElementById('waterReminderIntervalSelect').value = String(state.water.reminderIntervalMin ?? 120);
+      openModal('waterSettingsModal');
+    }
+
+    function saveWaterSettings(e) {
+      e.preventDefault();
+      ensureWaterState();
+      const goal = Number(document.getElementById('waterGoalInput').value) || 2000;
+      const intervalMin = Number(document.getElementById('waterReminderIntervalSelect').value) || 0;
+      state.water.goalMl = Math.max(500, goal);
+      state.water.reminderIntervalMin = intervalMin;
+      saveState();
+      closeModal('waterSettingsModal');
+      renderAll();
+      showToast(intervalMin > 0
+        ? `💧 Meta de ${state.water.goalMl} ml salva com lembretes silenciosos!`
+        : `💧 Meta de ${state.water.goalMl} ml atualizada!`);
+    }
+
+    function resetTodayWater() {
+      ensureWaterState();
+      state.water.currentMl = 0;
+      saveState();
+      closeModal('waterSettingsModal');
+      renderAll();
+      showToast('💧 Contagem de água de hoje zerada.');
+    }
+
+    function ensureMenuState() {
+      if (!Array.isArray(state.sundayPrep)) state.sundayPrep = [...DEFAULT_SUNDAY_PREP];
+      if (!state.weekMenu) state.weekMenu = JSON.parse(JSON.stringify(DEFAULT_WEEK_MENU));
+    }
+
+    function renderCardapioTab() {
+      ensureMenuState();
+      const prepContainer = document.getElementById('sundayPrepListContainer');
+      const daysBar = document.getElementById('weekDaysSelectorBar');
+      const dayCard = document.getElementById('selectedDayMenuCard');
+      if (!prepContainer || !daysBar || !dayCard) return;
+
+      if (state.sundayPrep.length === 0) {
+        prepContainer.innerHTML = `<p class="text-[11px] text-stone-400">Adicione acima o que você quer deixar adiantado no domingo.</p>`;
+      } else {
+        prepContainer.innerHTML = state.sundayPrep.map(item => `
+          <div class="flex items-center justify-between gap-2 p-2 rounded-xl bg-cream-100 border border-cream-300">
+            <button type="button" onclick="toggleSundayPrep('${item.id}')" class="flex items-center gap-2 text-left flex-1 min-w-0">
+              <span class="w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 text-xs font-extrabold ${
+                item.done ? 'bg-emerald-500 border-emerald-500 text-white' : 'bg-white border-stone-300'
+              }">${item.done ? '✓' : ''}</span>
+              <span class="text-xs font-bold truncate ${item.done ? 'line-through text-stone-400' : 'text-stone-800'}">${escapeHtml(item.text)}</span>
+            </button>
+            <button type="button" onclick="deleteSundayPrep('${item.id}')" class="text-xs text-stone-400 px-1.5">✕</button>
+          </div>
+        `).join('');
+      }
+
+      daysBar.innerHTML = WEEK_DAYS.map(d => {
+        const active = d.id === selectedWeekDay;
+        return `
+          <button type="button" onclick="selectWeekDay('${d.id}')"
+            class="py-2 rounded-xl text-[11px] font-extrabold transition ${
+              active ? 'bg-sage-600 text-white shadow-xs' : 'text-stone-600'
+            }">
+            ${d.short}
+          </button>
+        `;
+      }).join('');
+
+      const dayInfo = WEEK_DAYS.find(d => d.id === selectedWeekDay) || WEEK_DAYS[0];
+      const menu = state.weekMenu[selectedWeekDay] || { lunch: '', dinner: '', snacks: '' };
+
+      dayCard.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h4 class="font-extrabold text-base text-stone-800">📅 ${dayInfo.label}</h4>
+          <button type="button" onclick="sendDayMenuToMarket('${selectedWeekDay}')"
+            class="px-2.5 py-1 rounded-xl bg-terracotta-50 text-terracotta-600 border border-terracotta-500/20 text-[10px] font-extrabold">
+            + Jogar no Mercado 🛒
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <div>
+            <label class="block text-[11px] font-extrabold text-stone-600 mb-1">☀️ Almoço</label>
+            <input type="text" value="${escapeHtml(menu.lunch)}"
+              onchange="updateWeekDayMeal('${selectedWeekDay}', 'lunch', this.value)"
+              placeholder="Ex: Arroz, feijão, frango assado..."
+              class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold text-stone-800" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-extrabold text-stone-600 mb-1">🌙 Jantar</label>
+            <input type="text" value="${escapeHtml(menu.dinner)}"
+              onchange="updateWeekDayMeal('${selectedWeekDay}', 'dinner', this.value)"
+              placeholder="Ex: Sopa, omelete ou repetir almoço..."
+              class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold text-stone-800" />
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-extrabold text-stone-600 mb-1">🍎 Lanches / Helena</label>
+            <input type="text" value="${escapeHtml(menu.snacks)}"
+              onchange="updateWeekDayMeal('${selectedWeekDay}', 'snacks', this.value)"
+              placeholder="Ex: Frutas, iogurte, bolo caseiro..."
+              class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-cream-300 text-xs font-bold text-stone-800" />
+          </div>
+        </div>
+      `;
+    }
+
+    function selectWeekDay(dayId) {
+      selectedWeekDay = dayId;
+      renderCardapioTab();
+    }
+
+    function updateWeekDayMeal(dayId, field, value) {
+      ensureMenuState();
+      if (!state.weekMenu[dayId]) state.weekMenu[dayId] = { lunch: '', dinner: '', snacks: '' };
+      state.weekMenu[dayId][field] = value.trim();
+      saveState();
+      showToast('🍽️ Cardápio salvo!');
+    }
+
+    function addSundayPrepItem(e) {
+      e.preventDefault();
+      ensureMenuState();
+      const input = document.getElementById('sundayPrepInput');
+      const text = input.value.trim();
+      if (!text) return;
+      state.sundayPrep.unshift({ id: 'sp_' + Date.now(), text, done: false });
+      input.value = '';
+      saveState();
+      renderCardapioTab();
+    }
+
+    function toggleSundayPrep(id) {
+      ensureMenuState();
+      const item = state.sundayPrep.find(i => i.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      if (item.done) {
+        state.stars = (state.stars || 0) + 10;
+        showToast('🍲 +10 ⭐ Preparo de domingo concluído!');
+      }
+      saveState();
+      renderAll();
+    }
+
+    function deleteSundayPrep(id) {
+      ensureMenuState();
+      state.sundayPrep = state.sundayPrep.filter(i => i.id !== id);
+      saveState();
+      renderCardapioTab();
+    }
+
+    function sendDayMenuToMarket(dayId) {
+      ensureMenuState();
+      ensureMarketItems();
+      const dayInfo = WEEK_DAYS.find(d => d.id === dayId) || WEEK_DAYS[0];
+      const menu = state.weekMenu[dayId];
+      if (!menu || (!menu.lunch && !menu.dinner && !menu.snacks)) {
+        showToast('Preencha primeiro o cardápio desse dia!');
+        return;
+      }
+      const summary = [menu.lunch, menu.dinner, menu.snacks].filter(Boolean).join(' • ');
+      state.marketItems.unshift({
+        id: 'm_' + Date.now(),
+        name: `Ingredientes (${dayInfo.short}): ${summary}`,
+        qty: '',
+        category: '🍚 Despensa',
+        checked: false
+      });
+      saveState();
+      renderAll();
+      showToast(`🛒 Ingredientes de ${dayInfo.label} enviados para o Mercado!`);
+    }
+
+    function openFullWeekMenuModal() {
+      ensureMenuState();
+      const box = document.getElementById('fullWeekMenuContent');
+      box.innerHTML = WEEK_DAYS.map(d => {
+        const m = state.weekMenu[d.id] || {};
+        return `
+          <div class="bg-white rounded-2xl p-3 border border-cream-300 space-y-1">
+            <p class="font-extrabold text-xs text-sage-800">${d.label}</p>
+            <p class="text-[11px] text-stone-700"><b>☀️ Almoço:</b> ${escapeHtml(m.lunch || '—')}</p>
+            <p class="text-[11px] text-stone-700"><b>🌙 Jantar:</b> ${escapeHtml(m.dinner || '—')}</p>
+            ${m.snacks ? `<p class="text-[11px] text-stone-500"><b>🍎 Lanches:</b> ${escapeHtml(m.snacks)}</p>` : ''}
+          </div>
+        `;
+      }).join('');
+      openModal('fullWeekMenuModal');
+    }
+
+    function ensureNotesState() {
+      if (!Array.isArray(state.notes)) state.notes = [];
+    }
+
+    function addQuickNote(e, isFocusMode) {
+      e.preventDefault();
+      ensureNotesState();
+      const input = document.getElementById(isFocusMode ? 'focusNoteInput' : 'tabNoteInput');
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.notes.unshift({
+        id: 'note_' + Date.now(),
+        text,
+        date: getTodayDateStr(),
+        time: getNowTimeStr()
+      });
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast('📝 Anotação salva!');
+    }
+
+    function deleteQuickNote(id) {
+      ensureNotesState();
+      state.notes = state.notes.filter(n => n.id !== id);
+      saveState();
+      renderAll();
+      showToast('Anotação apagada.');
+    }
+
+    function renderNotesList(containerId, queryStr) {
+      ensureNotesState();
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      const q = (queryStr || '').trim().toLowerCase();
+      const filtered = q
+        ? state.notes.filter(n => n.text.toLowerCase().includes(q) || formatDisplayDate(n.date).toLowerCase().includes(q))
+        : state.notes;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 text-center border border-cream-300 space-y-1.5">
+            <div class="text-2xl">📝</div>
+            <p class="font-extrabold text-xs text-stone-700">${q ? 'Nenhuma anotação encontrada na busca' : 'Nenhuma anotação ainda'}</p>
+            <p class="text-[11px] text-stone-500">Use este espaço tranquilo para guardar suas ideias sem abrir o WhatsApp.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const groupsMap = new Map();
+      filtered.forEach(note => {
+        const dKey = note.date || getTodayDateStr();
+        if (!groupsMap.has(dKey)) groupsMap.set(dKey, []);
+        groupsMap.get(dKey).push(note);
+      });
+
+      const sortedDates = Array.from(groupsMap.keys()).sort((a, b) => b.localeCompare(a));
+
+      container.innerHTML = sortedDates.map(dateKey => {
+        const notesOfDay = groupsMap.get(dateKey);
+        const label = formatDisplayDate(dateKey);
+        return `
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 px-1">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">📅 ${escapeHtml(label)}</span>
+              <div class="flex-1 h-px bg-cream-300"></div>
+            </div>
+            ${notesOfDay.map(n => `
+              <div class="bg-white rounded-2xl p-3.5 border border-cream-300 shadow-xs space-y-2">
+                <p class="text-xs font-medium text-stone-800 whitespace-pre-line leading-relaxed">${escapeHtml(n.text)}</p>
+                <div class="flex items-center justify-between pt-1 border-t border-cream-200">
+                  <span class="text-[10px] font-bold text-stone-400">⏰ ${escapeHtml(n.time || '')}</span>
+                  <button type="button" onclick="deleteQuickNote('${n.id}')"
+                    class="text-[11px] font-bold text-stone-400 hover:text-red-600">
+                    Excluir
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getReusableCatalogItems() {
+      const seen = new Set();
+      const catalog = [];
+
+      state.tasks.forEach(t => {
+        const key = t.title.trim().toLowerCase();
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        catalog.push({
+          title: t.title,
+          estMinutes: t.estMinutes || null,
+          context: t.context || 'after_coffee',
+          sourceLabel: t.done ? `Feita (${formatDisplayDate(t.date)})` : 'Na lista'
+        });
+      });
+
+      FREQUENT_CATALOG_PRESETS.forEach(p => {
+        const key = p.title.trim().toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        catalog.push({
+          title: p.title,
+          estMinutes: p.estMinutes || null,
+          context: p.context || 'after_coffee',
+          sourceLabel: 'Frequente'
+        });
+      });
+
+      return catalog;
+    }
+
+    function openQuickPickCatalogModal() {
+      renderQuickPickCatalogList();
+      openModal('quickPickCatalogModal');
+    }
+
+    function renderQuickPickCatalogList() {
+      const listEl = document.getElementById('quickPickCatalogList');
+      if (!listEl) return;
+      const today = getTodayDateStr();
+      const catalog = getReusableCatalogItems();
+
+      listEl.innerHTML = catalog.map((item, idx) => {
+        const alreadyPendingToday = state.tasks.some(
+          t => !t.done && (!t.date || t.date === today) && t.title.trim().toLowerCase() === item.title.trim().toLowerCase()
+        );
+        return `
+          <div class="bg-white rounded-2xl p-3 border ${alreadyPendingToday ? 'border-sage-300 bg-sage-50/60' : 'border-cream-300'} flex items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-extrabold text-stone-800 truncate">${escapeHtml(item.title)}</p>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cream-200 text-stone-600">${escapeHtml(item.sourceLabel)}</span>
+                ${item.estMinutes ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sage-100 text-sage-800">⏱️ ${escapeHtml(formatMinutesBadge(item.estMinutes))}</span>` : ''}
+              </div>
+            </div>
+            <button type="button" onclick="addCatalogItemToToday(${idx})"
+              class="px-3 py-2 rounded-xl text-[11px] font-extrabold shrink-0 transition active:scale-95 ${
+                alreadyPendingToday
+                  ? 'bg-sage-100 text-sage-800 border border-sage-200'
+                  : 'bg-terracotta-500 text-white shadow-2xs'
+              }">
+              ${alreadyPendingToday ? '✓ Já está hoje' : '+ Colocar hoje'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addCatalogItemToToday(idx) {
+      const catalog = getReusableCatalogItems();
+      const item = catalog[idx];
+      if (!item) return;
+
+      const today = getTodayDateStr();
+      saveUndoSnapshot(item.title);
+      state.tasks.unshift({
+        id: 't_' + Date.now(),
+        title: item.title,
+        priority: 'normal',
+        context: item.context || 'after_coffee',
+        date: today,
+        time: '',
+        estMinutes: item.estMinutes || null,
+        done: false,
+        doneAt: null
+      });
+
+      saveState();
+      renderAll();
+      renderQuickPickCatalogList();
+      showToast(`🔁 "${item.title}" adicionada para hoje!`, true);
+    }
+
+    function ensureMarketItems() {
+      if (!Array.isArray(state.marketItems)) {
+        state.marketItems = [...DEFAULT_MARKET_ITEMS];
+      }
+    }
+
+    function renderMarketList() {
+      ensureMarketItems();
+      const container = document.getElementById('marketListContainer');
+      const subtitle = document.getElementById('marketCounterSubtitle');
+      if (!container) return;
+
+      const pendingCount = state.marketItems.filter(m => !m.checked).length;
+      if (subtitle) {
+        subtitle.textContent = pendingCount === 0
+          ? 'Carrinho completo! Nenhum item pendente'
+          : `${pendingCount} ${pendingCount === 1 ? 'item pendente' : 'itens pendentes'}`;
+      }
+
+      if (state.marketItems.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-6 text-center border border-cream-300 space-y-1.5">
+            <div class="text-3xl">🛒</div>
+            <p class="font-extrabold text-sm text-stone-700">Lista de mercado vazia</p>
+            <p class="text-xs text-stone-500">Vá anotando acima tudo o que lembrar que acabou em casa.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const sorted = [...state.marketItems].sort((a, b) => Number(a.checked) - Number(b.checked));
+      container.innerHTML = sorted.map(item => `
+        <div class="rounded-2xl p-3 border ${item.checked ? 'bg-cream-100 border-cream-300/70' : 'bg-white border-cream-300'} flex items-center justify-between gap-3 shadow-xs">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <button type="button" onclick="toggleMarketItem('${item.id}')"
+              class="w-6 h-6 rounded-xl border-2 flex items-center justify-center shrink-0 ${
+                item.checked ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-stone-300 bg-white'
+              }">
+              ${item.checked ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-bold ${item.checked ? 'text-stone-400' : 'text-stone-800'} truncate">
+                <span class="pencil-strike-wrapper">
+                  <span>${escapeHtml(item.name)}</span>
+                  ${item.checked ? `
+                    <svg class="pencil-strike-svg pencil-done-static" viewBox="0 0 200 14" preserveAspectRatio="none">
+                      <path class="pencil-path-1" d="M 1 8 Q 52 5, 102 7.5 T 199 6.5" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  ` : ''}
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cream-200 text-stone-600">
+                  ${escapeHtml(item.category || '🛒 Geral')}
+                </span>
+                ${item.qty ? `
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sage-100 text-sage-800">
+                    Qtd: ${escapeHtml(item.qty)}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="deleteMarketItem('${item.id}')"
+            class="px-2 py-1 rounded-xl text-stone-400 text-xs font-bold shrink-0">
+            🗑️
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addMarketItem(e) {
+      e.preventDefault();
+      ensureMarketItems();
+      const nameInput = document.getElementById('marketItemNameInput');
+      const qtyInput = document.getElementById('marketItemQtyInput');
+      const catSelect = document.getElementById('marketCategorySelect');
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      state.marketItems.unshift({
+        id: 'm_' + Date.now(),
+        name,
+        qty: qtyInput.value.trim(),
+        category: catSelect.value,
+        checked: false
+      });
+
+      nameInput.value = '';
+      qtyInput.value = '';
+      saveState();
+      renderAll();
+      showToast(`🛒 "${name}" entrou na lista de mercado!`);
+    }
+
+    function toggleMarketItem(id) {
+      ensureMarketItems();
+      const item = state.marketItems.find(m => m.id === id);
+      if (!item) return;
+      item.checked = !item.checked;
+      saveState();
+      renderAll();
+    }
+
+    function deleteMarketItem(id) {
+      ensureMarketItems();
+      state.marketItems = state.marketItems.filter(m => m.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    function clearCheckedMarketItems() {
+      ensureMarketItems();
+      const before = state.marketItems.length;
+      state.marketItems = state.marketItems.filter(m => !m.checked);
+      if (state.marketItems.length === before) {
+        showToast('Nenhum item riscado para limpar.');
+        return;
+      }
+      saveState();
+      renderAll();
+      showToast('🧹 Itens já pegos no mercado foram limpos!');
     }
 
     function renderSirenBanner() {
@@ -1254,7 +2210,7 @@
 
       container.classList.remove('hidden');
       container.innerHTML = `
-        <div class="siren-card-glow bg-gradient-to-r from-red-50 via-white to-red-50 border-2 border-red-500/60 rounded-2xl p-3.5 flex items-center gap-3">
+        <div class="bg-red-50 border-2 border-red-500/70 rounded-2xl p-3.5 flex items-center gap-3 shadow-xs">
           <div class="w-11 h-11 rounded-2xl bg-red-100 border border-red-300 flex items-center justify-center shrink-0 siren-beacon">
             <svg class="w-7 h-7 text-red-600" viewBox="0 0 24 24" fill="none">
               <path d="M7 18V11C7 8.23858 9.23858 6 12 6C14.7614 6 17 8.23858 17 11V18" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.1"/>
@@ -1270,12 +2226,12 @@
               ${extraCount > 0 ? `<span class="text-[10px] font-bold text-red-600">+${extraCount}</span>` : ''}
             </div>
             <p class="text-xs font-extrabold text-stone-900 mt-1 leading-snug">
-              Você não pode esquecer de: <span class="text-red-700 underline decoration-red-300">${escapeHtml(mainTask.title)}${escapeHtml(timeLabel)}</span>
+              Você não pode esquecer de: <span class="text-red-700 underline">${escapeHtml(mainTask.title)}${escapeHtml(timeLabel)}</span>
             </p>
           </div>
           <div class="flex flex-col gap-1 shrink-0">
             <button type="button" data-task-id="${mainTask.id}" onclick="triggerSilentPopupForTask(this.dataset.taskId)"
-              class="px-2.5 py-1 rounded-xl bg-red-600 hover:bg-red-700 text-white text-[11px] font-extrabold shadow-2xs">
+              class="px-2.5 py-1 rounded-xl bg-red-600 text-white text-[11px] font-extrabold">
               Ver aviso
             </button>
             <button type="button" data-task-id="${mainTask.id}" onclick="dismissSiren(this.dataset.taskId)"
@@ -1296,13 +2252,10 @@
 
     function showSilentNotificationBanner(fullText) {
       const banner = document.getElementById('silentNotificationBanner');
-      const textEl = document.getElementById('silentBannerText');
-      textEl.textContent = fullText;
+      document.getElementById('silentBannerText').textContent = fullText;
       banner.classList.remove('hidden');
       clearTimeout(window._silentBannerTimer);
-      window._silentBannerTimer = setTimeout(() => {
-        banner.classList.add('hidden');
-      }, 6500);
+      window._silentBannerTimer = setTimeout(() => banner.classList.add('hidden'), 6500);
     }
 
     function dismissSilentBanner() {
@@ -1320,10 +2273,8 @@
         const isActive = selectedContextFilter === ctx.id;
         return `
           <button type="button" data-ctx="${ctx.id}" onclick="setContextFilter(this.dataset.ctx)"
-            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1 border ${
-              isActive
-                ? 'bg-stone-800 text-white border-stone-800 shadow-2xs'
-                : 'bg-white text-stone-600 border-cream-300 hover:bg-cream-200/70'
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 border ${
+              isActive ? 'bg-stone-800 text-white border-stone-800' : 'bg-white text-stone-600 border-cream-300'
             }">
             <span>${ctx.emoji}</span>
             <span>${escapeHtml(ctx.label)}</span>
@@ -1343,6 +2294,7 @@
       const today = getTodayDateStr();
 
       let filtered = state.tasks.filter(t => {
+        if (t.done && t.date && t.date !== today) return false;
         if (selectedContextFilter === 'all') return true;
         if (selectedContextFilter === 'tomorrow') return t.context === 'tomorrow' || (t.date && t.date > today);
         return t.context === selectedContextFilter;
@@ -1356,10 +2308,10 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div class="bg-white/80 rounded-3xl p-7 text-center border border-cream-300 space-y-2">
+          <div class="bg-white rounded-3xl p-7 text-center border border-cream-300 space-y-2">
             <div class="text-3xl">🌿</div>
-            <p class="font-display font-extrabold text-sm text-stone-700">Tudo leve por aqui!</p>
-            <p class="text-xs text-stone-500">Nenhuma microtarefa nesse momento. Aproveite para respirar ou anote algo pequeno abaixo.</p>
+            <p class="font-extrabold text-sm text-stone-700">Tudo leve por aqui!</p>
+            <p class="text-xs text-stone-500">Toque em <b>🔁 Repetir</b> para puxar uma tarefa já feita ou em <b>+ Nova microtarefa</b> abaixo.</p>
           </div>
         `;
         return;
@@ -1374,14 +2326,14 @@
         let badgeHtml = '';
         if (!task.done) {
           if (task.priority === 'urgent') {
-            borderClass = 'border-red-300 bg-red-50/35';
+            borderClass = 'border-red-300 bg-red-50/40';
             badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-700">🚨 Urgente</span>`;
           } else if (task.priority === 'important') {
-            borderClass = 'border-amberwarm-300/80 bg-amberwarm-50/30';
+            borderClass = 'border-amberwarm-300 bg-amberwarm-50/35';
             badgeHtml = `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amberwarm-100 text-amberwarm-700">🟡 Importante</span>`;
           }
         } else {
-          borderClass = 'border-cream-300/70 bg-cream-100/70';
+          borderClass = 'border-cream-300 bg-cream-100';
         }
 
         const pencilSvg = task.done ? `
@@ -1392,16 +2344,13 @@
         ` : '';
 
         return `
-          <div class="rounded-2xl p-3.5 border ${borderClass} shadow-2xs transition-all">
+          <div class="rounded-2xl p-3.5 border ${borderClass} shadow-xs">
             <div class="flex items-start gap-3">
               <button type="button" data-task-id="${task.id}" onclick="toggleTaskDone(this.dataset.taskId, event)"
-                aria-label="Marcar como concluída"
-                class="mt-0.5 w-6 h-6 rounded-xl border-2 flex items-center justify-center shrink-0 transition ${
-                  task.done
-                    ? 'bg-emerald-500 border-emerald-500 text-white check-pop'
-                    : 'border-stone-300 bg-white hover:border-sage-500'
+                class="mt-0.5 w-6 h-6 rounded-xl border-2 flex items-center justify-center shrink-0 ${
+                  task.done ? 'bg-emerald-500 border-emerald-500 text-white check-pop' : 'border-stone-300 bg-white'
                 }">
-                ${task.done ? '<i data-lucide="check" class="w-4 h-4 stroke-[3]"></i>' : ''}
+                ${task.done ? '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
               </button>
 
               <div class="flex-1 min-w-0">
@@ -1414,9 +2363,14 @@
 
                 <div class="flex flex-wrap items-center gap-1.5 mt-2">
                   ${badgeHtml}
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cream-200/90 text-stone-600">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cream-200 text-stone-600">
                     ${ctxObj.emoji} ${escapeHtml(ctxObj.label)}
                   </span>
+                  ${task.estMinutes ? `
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sage-100 text-sage-800 border border-sage-200">
+                      ⏱️ ${escapeHtml(formatMinutesBadge(task.estMinutes))}
+                    </span>
+                  ` : ''}
                   ${dateLabel !== 'Hoje' ? `
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200">
                       📅 ${dateLabel}
@@ -1432,36 +2386,37 @@
             </div>
 
             ${!task.done ? `
-              <div class="flex items-center justify-end gap-1.5 mt-2.5 pt-2 border-t border-cream-200/80">
+              <div class="flex items-center justify-end gap-1.5 mt-2.5 pt-2 border-t border-cream-200">
                 <button type="button" data-task-id="${task.id}" onclick="startTimerForTask(this.dataset.taskId)"
-                  class="px-2.5 py-1 rounded-xl bg-sage-50 hover:bg-sage-100 text-sage-700 text-[11px] font-bold flex items-center gap-1 transition">
-                  <i data-lucide="timer" class="w-3 h-3"></i>
-                  <span>Focar</span>
+                  class="px-2.5 py-1 rounded-xl bg-sage-50 text-sage-700 text-[11px] font-bold">
+                  ${task.estMinutes ? `⏱️ Focar (${task.estMinutes}m)` : '⏱️ Focar'}
                 </button>
                 <button type="button" data-task-id="${task.id}" onclick="openPostponeModal(this.dataset.taskId)"
-                  class="px-2.5 py-1 rounded-xl bg-amberwarm-50 hover:bg-amberwarm-100 text-amberwarm-700 text-[11px] font-extrabold flex items-center gap-1 transition">
-                  <i data-lucide="calendar-clock" class="w-3 h-3"></i>
-                  <span>Adiar</span>
+                  class="px-2.5 py-1 rounded-xl bg-amberwarm-50 text-amberwarm-700 text-[11px] font-extrabold">
+                  📅 Adiar
                 </button>
                 <button type="button" data-task-id="${task.id}" onclick="openEditTaskModal(this.dataset.taskId)"
-                  class="p-1.5 rounded-xl text-stone-400 hover:text-stone-700 hover:bg-cream-200/70 transition" title="Editar">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  class="px-2.5 py-1 rounded-xl bg-cream-200 text-stone-700 text-[11px] font-bold" title="Editar">
+                  ✏️ Editar
                 </button>
                 <button type="button" data-task-id="${task.id}" onclick="deleteTask(this.dataset.taskId)"
-                  class="p-1.5 rounded-xl text-stone-400 hover:text-red-600 hover:bg-red-50 transition" title="Excluir">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  class="px-2 py-1 rounded-xl text-stone-400 text-xs font-bold" title="Excluir">
+                  🗑️
                 </button>
               </div>
             ` : `
-              <div class="flex items-center justify-end gap-2 mt-2 pt-1.5 border-t border-cream-200/60">
+              <div class="flex items-center justify-end gap-2 mt-2 pt-1.5 border-t border-cream-200">
+                <button type="button" data-task-id="${task.id}" onclick="openEditTaskModal(this.dataset.taskId)"
+                  class="px-2.5 py-1 rounded-xl bg-white text-stone-600 border border-cream-300 text-[11px] font-bold">
+                  ✏️ Editar
+                </button>
                 <button type="button" data-task-id="${task.id}" onclick="toggleTaskDone(this.dataset.taskId, event)"
-                  class="px-2.5 py-1 rounded-xl bg-white hover:bg-amberwarm-50 text-stone-600 hover:text-amberwarm-700 border border-cream-300 text-[11px] font-bold flex items-center gap-1 transition">
-                  <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-                  <span>Desfazer</span>
+                  class="px-2.5 py-1 rounded-xl bg-white text-stone-600 border border-cream-300 text-[11px] font-bold">
+                  ↩️ Desfazer
                 </button>
                 <button type="button" data-task-id="${task.id}" onclick="deleteTask(this.dataset.taskId)"
-                  class="p-1 rounded-lg text-stone-400 hover:text-red-600 transition" title="Remover">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  class="px-2 py-1 rounded-lg text-stone-400 text-xs" title="Remover">
+                  🗑️
                 </button>
               </div>
             `}
@@ -1512,12 +2467,14 @@
 
     function renderMeuDia() {
       const today = getTodayDateStr();
-      const doneTodayList = state.tasks.filter(t => t.done && (!t.date || t.date === today));
+      const yesterday = getOffsetDateStr(-1);
+      const doneTodayList = state.tasks.filter(t => t.done && t.date === today);
+      const doneYesterdayList = state.tasks.filter(t => t.done && t.date === yesterday);
       const count = doneTodayList.length;
 
-      let message = 'Mesmo nos dias picados entre colo, mamã e casa, cada micropasso já tira um peso da sua frente.';
+      let message = 'Mesmo nos dias em que você trabalha fora ou cuida da família sem parar na casa, cada micropasso aqui é sem culpa.';
       if (count === 0) {
-        message = 'Seu dia está começando agora. Quando fizer qualquer coisinha — mesmo guardar um copo — marque aqui!';
+        message = 'Ontem você deu um show com 8 conquistas! Hoje é um novo dia — se fizer qualquer coisinha leve, registre aqui sem cobrança.';
       } else if (count >= 4) {
         message = 'Olha quanta coisa você já resolveu hoje! Mesmo quando parece que o dia voou, você fez muito.';
       }
@@ -1527,15 +2484,15 @@
           <span class="text-xs font-extrabold uppercase tracking-wider text-sage-100">Resumo acolhedor</span>
           <span class="px-2.5 py-0.5 rounded-full bg-white/15 text-xs font-extrabold">${count} feitas hoje</span>
         </div>
-        <h2 class="font-display font-extrabold text-xl mt-2 leading-snug">
-          ${count === 0 ? 'Pronta para a primeira microvitória?' : `Você já riscou ${count} ${count === 1 ? 'coisa' : 'coisas'} hoje!`}
+        <h2 class="font-extrabold text-xl mt-2 leading-snug">
+          ${count === 0 ? 'Hoje no seu ritmo, sem culpa!' : `Você já riscou ${count} ${count === 1 ? 'coisa' : 'coisas'} hoje!`}
         </h2>
-        <p class="text-xs text-sage-100/95 mt-2 leading-relaxed">${message}</p>
+        <p class="text-xs text-sage-100 mt-2 leading-relaxed">${message}</p>
       `;
 
       document.getElementById('quickDoneChips').innerHTML = QUICK_DONE_CHIPS.map((chip, idx) => `
         <button type="button" data-chip-idx="${idx}" onclick="registerInstantDoneByIndex(Number(this.dataset.chipIdx))"
-          class="px-2.5 py-1.5 rounded-xl bg-cream-100 hover:bg-sage-100 text-stone-700 hover:text-sage-800 border border-cream-300 text-[11px] font-bold transition active:scale-95">
+          class="px-2.5 py-1.5 rounded-xl bg-cream-100 text-stone-700 border border-cream-300 text-[11px] font-bold">
           + ${escapeHtml(chip)}
         </button>
       `).join('');
@@ -1546,30 +2503,69 @@
       if (count === 0) {
         listEl.innerHTML = `
           <div class="bg-white rounded-2xl p-5 text-center border border-cream-300 text-xs text-stone-500">
-            Ainda nenhuma tarefa riscada hoje. Use os botões acima ou marque uma tarefa na aba <b>Hoje</b>!
+            Ainda nenhuma tarefa riscada hoje. Se fizer algo rápido, use os botões acima ou marque na aba <b>Hoje</b>!
           </div>
         `;
-        return;
+      } else {
+        listEl.innerHTML = doneTodayList.map(t => `
+          <div class="bg-white rounded-2xl p-3 border border-cream-300 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-5 h-5 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0 text-xs font-bold">✓</span>
+              <span class="text-xs font-bold text-stone-600 truncate">
+                <span class="pencil-strike-wrapper">
+                  <span>${escapeHtml(t.title)}</span>
+                  <svg class="pencil-strike-svg pencil-done-static" viewBox="0 0 200 14" preserveAspectRatio="none">
+                    <path class="pencil-path-1" d="M 1 8 Q 52 5, 102 7.5 T 199 6.5" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </span>
+            </div>
+            <span class="text-[11px] font-bold text-stone-400 shrink-0">${t.doneAt || 'Hoje'}</span>
+          </div>
+        `).join('');
       }
 
-      listEl.innerHTML = doneTodayList.map(t => `
-        <div class="bg-white rounded-2xl p-3 border border-cream-300/80 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-5 h-5 rounded-lg bg-emerald-500 text-white flex items-center justify-center shrink-0">
-              <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
-            </span>
-            <span class="text-xs font-bold text-stone-600 truncate">
-              <span class="pencil-strike-wrapper">
-                <span>${escapeHtml(t.title)}</span>
-                <svg class="pencil-strike-svg pencil-done-static" viewBox="0 0 200 14" preserveAspectRatio="none">
-                  <path class="pencil-path-1" d="M 1 8 Q 52 5, 102 7.5 T 199 6.5" fill="none" stroke="#57534E" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </span>
-            </span>
+      const yBadge = document.getElementById('yesterdayCompletedBadge');
+      const yListEl = document.getElementById('yesterdayHistoryList');
+      if (yBadge) yBadge.textContent = `${doneYesterdayList.length} feitas`;
+      if (yListEl) {
+        yListEl.innerHTML = doneYesterdayList.map(t => `
+          <div class="bg-white rounded-2xl p-3 border border-amberwarm-300/70 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 min-w-0 flex-1">
+              <span class="w-5 h-5 rounded-lg bg-amberwarm-100 text-amberwarm-700 flex items-center justify-center shrink-0 text-xs font-extrabold">✓</span>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-stone-700 truncate">${escapeHtml(t.title)}</p>
+                ${t.estMinutes ? `<span class="text-[10px] font-bold text-stone-400">⏱️ ${escapeHtml(formatMinutesBadge(t.estMinutes))}</span>` : ''}
+              </div>
+            </div>
+            <button type="button" onclick="repeatSpecificTaskToday('${t.id}')"
+              class="px-2.5 py-1.5 rounded-xl bg-sage-100 text-sage-800 text-[10px] font-extrabold shrink-0">
+              🔁 Repetir hoje
+            </button>
           </div>
-          <span class="text-[11px] font-bold text-stone-400 shrink-0">${t.doneAt || 'Hoje'}</span>
-        </div>
-      `).join('');
+        `).join('');
+      }
+    }
+
+    function repeatSpecificTaskToday(taskId) {
+      const source = state.tasks.find(t => t.id === taskId);
+      if (!source) return;
+      const today = getTodayDateStr();
+      saveUndoSnapshot(source.title);
+      state.tasks.unshift({
+        id: 't_' + Date.now(),
+        title: source.title,
+        priority: source.priority || 'normal',
+        context: source.context || 'after_coffee',
+        date: today,
+        time: '',
+        estMinutes: source.estMinutes || null,
+        done: false,
+        doneAt: null
+      });
+      saveState();
+      renderAll();
+      showToast(`🔁 "${source.title}" colocada na lista de Hoje!`, true);
     }
 
     function registerInstantDoneByIndex(idx) {
@@ -1594,9 +2590,135 @@
       showToast(`✨ +10 ⭐ Registrado: "${title}"`, true);
     }
 
-    function openQuickDoneModal() {
-      switchTab('meudia');
-      showToast('Toque em um atalho rápido ou adicione uma tarefa já feita!');
+    function ensureHeartReminders() {
+      if (!Array.isArray(state.heartReminders)) {
+        state.heartReminders = [...DEFAULT_HEART_REMINDERS];
+      }
+    }
+
+    function renderHeartReminders() {
+      ensureHeartReminders();
+      const listEl = document.getElementById('heartRemindersList');
+      if (!listEl) return;
+
+      if (state.heartReminders.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 text-center border border-cream-300 text-xs text-stone-500">
+            Nenhum lembrete do coração ainda. Escreva uma mensagem acima para receber ao longo do dia!
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = state.heartReminders.map(item => `
+        <div class="bg-white rounded-2xl p-3.5 border ${item.active ? 'border-amberwarm-300' : 'border-cream-300 opacity-60'} space-y-2">
+          <div class="flex items-start justify-between gap-2.5">
+            <p class="text-xs font-bold text-stone-800 leading-relaxed flex-1">💛 "${escapeHtml(item.text)}"</p>
+            <button type="button" onclick="toggleHeartReminderActive('${item.id}')"
+              class="px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${
+                item.active ? 'bg-amberwarm-100 text-amberwarm-700' : 'bg-cream-200 text-stone-500'
+              }">
+              ${item.active ? `${item.timesPerDay}x/dia` : 'Pausado'}
+            </button>
+          </div>
+          <div class="flex items-center justify-end gap-3 pt-1 border-t border-cream-200">
+            <button type="button" onclick="triggerSingleHeartReminder('${item.id}')"
+              class="text-[11px] font-bold text-sage-700 underline">
+              Testar aviso
+            </button>
+            <button type="button" onclick="deleteHeartReminder('${item.id}')"
+              class="text-[11px] font-bold text-stone-400">
+              Excluir
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addHeartReminder(e) {
+      e.preventDefault();
+      ensureHeartReminders();
+      const input = document.getElementById('heartReminderInput');
+      const freq = Number(document.getElementById('heartFreqSelect').value) || 1;
+      const text = input.value.trim();
+      if (!text) return;
+
+      state.heartReminders.unshift({
+        id: 'hr_' + Date.now(),
+        text,
+        timesPerDay: freq,
+        active: true
+      });
+      input.value = '';
+      saveState();
+      renderHeartReminders();
+      showToast('💛 Lembrete do coração salvo e agendado!');
+    }
+
+    function toggleHeartReminderActive(id) {
+      ensureHeartReminders();
+      const item = state.heartReminders.find(r => r.id === id);
+      if (!item) return;
+      item.active = !item.active;
+      saveState();
+      renderHeartReminders();
+    }
+
+    function deleteHeartReminder(id) {
+      ensureHeartReminders();
+      state.heartReminders = state.heartReminders.filter(r => r.id !== id);
+      saveState();
+      renderHeartReminders();
+      showToast('Lembrete removido.');
+    }
+
+    function triggerSingleHeartReminder(id) {
+      ensureHeartReminders();
+      const item = state.heartReminders.find(r => r.id === id);
+      if (!item) return;
+      showSilentNotificationBanner(`💛 ${item.text}`);
+    }
+
+    function previewRandomHeartReminder() {
+      ensureHeartReminders();
+      const actives = state.heartReminders.filter(r => r.active);
+      if (actives.length === 0) {
+        showToast('Ative ou crie um lembrete primeiro!');
+        return;
+      }
+      const chosen = actives[Math.floor(Math.random() * actives.length)];
+      showSilentNotificationBanner(`💛 ${chosen.text}`);
+    }
+
+    async function requestAndroidNotificationsPermission() {
+      try {
+        const cap = window.Capacitor;
+        if (cap && cap.Plugins && cap.Plugins.LocalNotifications) {
+          const res = await cap.Plugins.LocalNotifications.requestPermissions();
+          if (res && res.display === 'granted') {
+            await initNativeAndroidBridge();
+            await syncAllNativeReminders();
+            const badge = document.getElementById('nativePermStatusBadge');
+            if (badge) {
+              badge.textContent = 'Ativo ✓';
+              badge.className = 'px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sage-100 text-sage-700';
+            }
+            showToast('✅ Notificações pop-up ativadas com sucesso!');
+            return;
+          }
+        }
+      } catch (e) {}
+      openAndroidSystemSetting('notifications');
+    }
+
+    function openAndroidSystemSetting(type) {
+      try {
+        if (window.AndroidNativeBridge && typeof window.AndroidNativeBridge.openSetting === 'function') {
+          window.AndroidNativeBridge.openSetting(type);
+          return;
+        }
+      } catch (e) {}
+      showToast('No APK instalado no celular, este botão abre as Configurações do Android.');
     }
 
     let socialDailyState = loadSocialDailyState();
@@ -1609,12 +2731,9 @@
         const raw = localStorage.getItem(SOCIAL_TRACK_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed.date === today) {
-            return parsed;
-          }
+          if (parsed && parsed.date === today) return parsed;
         }
       } catch (e) {}
-
       return {
         date: today,
         selectedApp: 'instagram',
@@ -1626,49 +2745,34 @@
     }
 
     function saveSocialDailyState() {
-      try {
-        localStorage.setItem(SOCIAL_TRACK_KEY, JSON.stringify(socialDailyState));
-      } catch (e) {}
+      try { localStorage.setItem(SOCIAL_TRACK_KEY, JSON.stringify(socialDailyState)); } catch (e) {}
     }
 
     function renderRitmoETela() {
       const today = getTodayDateStr();
       const yesterday = getOffsetDateStr(-1);
-      const doneToday = state.tasks.filter(t => t.done && (!t.date || t.date === today)).length;
-      const yesterdayCount = (state.historyByDate && typeof state.historyByDate[yesterday] === 'number')
-        ? state.historyByDate[yesterday]
-        : 2;
+      const doneToday = state.tasks.filter(t => t.done && t.date === today).length;
+      const yesterdayCount = (state.historyByDate && typeof state.historyByDate[yesterday] === 'number') ? state.historyByDate[yesterday] : 8;
       const diff = doneToday - yesterdayCount;
 
       const compCard = document.getElementById('yesterdayComparisonCard');
       if (diff > 0) {
         compCard.innerHTML = `
-          <div class="bg-gradient-to-r from-emerald-500 to-sage-600 text-white rounded-3xl p-5 shadow-md space-y-1.5">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold uppercase tracking-wider">
-              🎉 Superou ontem!
-            </span>
-            <h3 class="font-display font-extrabold text-xl leading-snug">
-              Você fez ${diff} ${diff === 1 ? 'tarefa' : 'tarefas'} a mais que ontem!
-            </h3>
-            <p class="text-xs text-emerald-50">
-              Hoje: <b>${doneToday} concluídas</b> • Ontem: <b>${yesterdayCount} concluídas</b>. Cada micropasso conta!
-            </p>
+          <div class="bg-emerald-600 text-white rounded-3xl p-5 shadow-md space-y-1.5">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-extrabold uppercase">🎉 Superou ontem!</span>
+            <h3 class="font-extrabold text-xl leading-snug">Você fez ${diff} ${diff === 1 ? 'tarefa' : 'tarefas'} a mais que ontem!</h3>
+            <p class="text-xs text-emerald-50">Hoje: <b>${doneToday} concluídas</b> • Ontem: <b>${yesterdayCount} concluídas</b>.</p>
           </div>
         `;
       } else {
         compCard.innerHTML = `
-          <div class="bg-white rounded-3xl p-4 border border-cream-300 shadow-2xs space-y-1.5">
-            <span class="text-[11px] font-extrabold uppercase tracking-wider text-stone-400">Ritmo diário</span>
-            <h3 class="font-display font-extrabold text-base text-stone-800">
-              Hoje: ${doneToday} ${doneToday === 1 ? 'tarefa feita' : 'tarefas feitas'} (Ontem: ${yesterdayCount})
-            </h3>
-            <p class="text-xs text-stone-500 leading-relaxed">
-              Sem comparação pesada: quando você ultrapassar a marca de ontem, o destaque aparece aqui automaticamente.
-            </p>
+          <div class="bg-white rounded-3xl p-4 border border-cream-300 space-y-1.5">
+            <span class="text-[11px] font-extrabold uppercase text-stone-400">Ritmo diário</span>
+            <h3 class="font-extrabold text-base text-stone-800">Hoje: ${doneToday} ${doneToday === 1 ? 'tarefa feita' : 'tarefas feitas'} (Ontem: ${yesterdayCount})</h3>
+            <p class="text-xs text-stone-500">Quando você ultrapassar a marca de ontem, o destaque aparece aqui automaticamente.</p>
           </div>
         `;
       }
-
       renderSocialGuardPanel();
     }
 
@@ -1689,65 +2793,46 @@
         const mins = socialDailyState.minutesByApp[app.id] || 0;
         const isSelected = socialDailyState.selectedApp === app.id;
         btn.textContent = `${app.icon} ${app.name}${mins > 0 ? ` (${mins}m)` : ''}`;
-        if (isSelected) {
-          btn.className = 'social-app-btn py-2 px-2 rounded-xl text-xs font-extrabold bg-white text-stone-800 shadow-2xs transition';
-        } else {
-          btn.className = 'social-app-btn py-2 px-2 rounded-xl text-xs font-bold text-stone-500 hover:text-stone-700 transition';
-        }
+        btn.className = isSelected
+          ? 'py-2 px-2 rounded-xl text-xs font-extrabold bg-white text-stone-800 shadow-xs'
+          : 'py-2 px-2 rounded-xl text-xs font-bold text-stone-500';
       });
 
       const currentApp = MONITORED_SOCIAL_APPS.find(a => a.id === socialDailyState.selectedApp) || MONITORED_SOCIAL_APPS[0];
       const usedMins = socialDailyState.minutesByApp[currentApp.id] || 0;
       const pct = Math.min(100, Math.round((usedMins / 30) * 100));
+      const barColor = usedMins >= 30 ? 'bg-red-500' : usedMins >= 15 ? 'bg-amberwarm-500' : 'bg-sage-500';
+      const statusLabel = usedMins >= 30 ? '🛑 Limite de 30 min atingido!' : usedMins >= 15 ? '⚠️ Passou dos 15 min hoje' : 'Dentro do limite leve';
 
-      let barColor = 'bg-sage-500';
-      let statusLabel = 'Dentro do limite leve';
-      if (usedMins >= 30) {
-        barColor = 'bg-red-500';
-        statusLabel = '🛑 Limite de 30 min atingido!';
-      } else if (usedMins >= 15) {
-        barColor = 'bg-amberwarm-500';
-        statusLabel = '⚠️ Já passou dos 15 min hoje';
-      }
-
-      const panel = document.getElementById('socialGuardPanel');
-      if (!panel) return;
-
-      panel.innerHTML = `
+      document.getElementById('socialGuardPanel').innerHTML = `
         <div class="flex items-center justify-between">
           <div>
             <p class="text-[11px] font-bold text-stone-500">Acumulado hoje no ${currentApp.name}</p>
-            <p class="font-display font-extrabold text-2xl text-stone-800">${usedMins} <span class="text-xs font-bold text-stone-500">/ 30 min</span></p>
+            <p class="font-extrabold text-2xl text-stone-800">${usedMins} <span class="text-xs font-bold text-stone-500">/ 30 min</span></p>
           </div>
           <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-xl ${
             usedMins >= 30 ? 'bg-red-100 text-red-700' : usedMins >= 15 ? 'bg-amberwarm-100 text-amberwarm-700' : 'bg-sage-100 text-sage-700'
           }">${statusLabel}</span>
         </div>
 
-        <div class="relative w-full h-3 bg-cream-200 rounded-full overflow-hidden">
-          <div class="absolute top-0 bottom-0 left-1/2 w-0.5 bg-stone-400/60 z-10" title="Marco de 15 min"></div>
+        <div class="w-full h-3 bg-cream-200 rounded-full overflow-hidden">
           <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${pct}%"></div>
-        </div>
-        <div class="flex justify-between text-[10px] font-bold text-stone-400 -mt-1.5">
-          <span>0 min</span>
-          <span>15 min (aviso)</span>
-          <span>30 min (sacolejo)</span>
         </div>
 
         <div class="grid grid-cols-2 gap-2 pt-1">
           <button type="button" onclick="simulateAddSocialMinutes('${currentApp.id}', 15)"
-            class="py-2.5 px-3 rounded-xl bg-white hover:bg-amberwarm-50 border border-cream-300 text-stone-800 font-extrabold text-xs transition active:scale-95">
+            class="py-2.5 px-3 rounded-xl bg-white border border-cream-300 text-stone-800 font-extrabold text-xs">
             +15 min no ${currentApp.name}
           </button>
           <button type="button" onclick="openReelsShakeOverlay('${currentApp.id}')"
-            class="py-2.5 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-extrabold text-xs shadow-2xs transition active:scale-95">
+            class="py-2.5 px-3 rounded-xl bg-terracotta-500 text-white font-extrabold text-xs">
             Testar tela 30 min 🛑
           </button>
         </div>
 
         ${usedMins > 0 ? `
           <div class="flex justify-end">
-            <button type="button" onclick="resetSocialAppMinutes('${currentApp.id}')" class="text-[11px] font-bold text-stone-400 hover:text-stone-600 underline">
+            <button type="button" onclick="resetSocialAppMinutes('${currentApp.id}')" class="text-[11px] font-bold text-stone-400 underline">
               Zerar contagem do ${currentApp.name}
             </button>
           </div>
@@ -1755,7 +2840,7 @@
       `;
     }
 
-    window.simulateAddSocialMinutes = function(appId, addMins) {
+    function simulateAddSocialMinutes(appId, addMins) {
       const appObj = MONITORED_SOCIAL_APPS.find(a => a.id === appId) || MONITORED_SOCIAL_APPS[0];
       const prevMins = socialDailyState.minutesByApp[appId] || 0;
       const nextMins = prevMins + addMins;
@@ -1764,25 +2849,19 @@
       renderSocialGuardPanel();
 
       if (prevMins < 15 && nextMins >= 15 && nextMins < 30) {
-        socialDailyState.warned15ByApp[appId] = true;
-        saveSocialDailyState();
         showSilentNotificationBanner(`⏳ Você perdeu 15 minutos do seu dia no ${appObj.name}.`);
       } else if (nextMins >= 30) {
-        socialDailyState.shaken30ByApp[appId] = true;
-        saveSocialDailyState();
         openReelsShakeOverlay(appId);
       }
-    };
+    }
 
-    window.resetSocialAppMinutes = function(appId) {
+    function resetSocialAppMinutes(appId) {
       socialDailyState.minutesByApp[appId] = 0;
-      socialDailyState.warned15ByApp[appId] = false;
-      socialDailyState.shaken30ByApp[appId] = false;
       saveSocialDailyState();
       renderSocialGuardPanel();
-    };
+    }
 
-    window.openReelsShakeOverlay = function(appId) {
+    function openReelsShakeOverlay(appId) {
       activeShakeAppId = appId || socialDailyState.selectedApp || 'instagram';
       const appObj = MONITORED_SOCIAL_APPS.find(a => a.id === activeShakeAppId) || MONITORED_SOCIAL_APPS[0];
       const mins = Math.max(30, socialDailyState.minutesByApp[activeShakeAppId] || 30);
@@ -1793,35 +2872,22 @@
       const feedbackEl = document.getElementById('shakeOverlayFeedback');
       feedbackEl.classList.add('hidden');
       feedbackEl.innerHTML = '';
-
       openModal('reelsShakeOverlayModal');
-    };
+    }
 
-    window.answerReelsShake = function(wasUseful) {
-      const appObj = MONITORED_SOCIAL_APPS.find(a => a.id === activeShakeAppId) || MONITORED_SOCIAL_APPS[0];
-      const mins = Math.max(30, socialDailyState.minutesByApp[activeShakeAppId] || 30);
+    function answerReelsShake(wasUseful) {
       const btnsEl = document.getElementById('shakeOverlayButtons');
       const feedbackEl = document.getElementById('shakeOverlayFeedback');
-
       btnsEl.classList.add('hidden');
       feedbackEl.classList.remove('hidden');
 
       if (wasUseful) {
-        socialDailyState.usefulLog = socialDailyState.usefulLog || [];
-        socialDailyState.usefulLog.unshift({
-          app: appObj.name,
-          minutes: mins,
-          at: getNowTimeStr()
-        });
-        saveSocialDailyState();
-
         feedbackEl.innerHTML = `
           <div class="bg-sage-50 border border-sage-200 rounded-2xl p-3.5 text-left">
             <p class="text-xs font-extrabold text-sage-800">✅ Marcado como tempo útil no seu histórico!</p>
             <p class="text-[11px] text-stone-600 mt-1">Se você estava vendo uma receita, dica ou descansando de forma consciente, está tudo bem.</p>
           </div>
-          <button type="button" onclick="closeModal('reelsShakeOverlayModal')"
-            class="w-full py-3 rounded-2xl bg-sage-600 text-white font-extrabold text-xs">
+          <button type="button" onclick="closeModal('reelsShakeOverlayModal')" class="w-full py-3 rounded-2xl bg-sage-600 text-white font-extrabold text-xs">
             Continuar
           </button>
         `;
@@ -1835,26 +2901,21 @@
 
         feedbackEl.innerHTML = `
           <div class="bg-amberwarm-50 border border-amberwarm-300 rounded-2xl p-4 text-left">
-            <p class="text-xs font-extrabold text-stone-900 leading-relaxed">
-              ${escapeHtml(chosenMsg.headline)}
-            </p>
-            <p class="text-[11px] text-stone-600 mt-1.5 leading-relaxed">
-              ${escapeHtml(chosenMsg.subtext)}
-            </p>
+            <p class="text-xs font-extrabold text-stone-900 leading-relaxed">${escapeHtml(chosenMsg.headline)}</p>
+            <p class="text-[11px] text-stone-600 mt-1.5 leading-relaxed">${escapeHtml(chosenMsg.subtext)}</p>
           </div>
-          <button type="button" onclick="closeModal('reelsShakeOverlayModal')"
-            class="w-full py-3 rounded-2xl bg-stone-900 text-white font-extrabold text-xs">
+          <button type="button" onclick="closeModal('reelsShakeOverlayModal')" class="w-full py-3 rounded-2xl bg-stone-900 text-white font-extrabold text-xs">
             Fechei! Voltar pro meu dia
           </button>
         `;
       }
-    };
+    }
 
     function openGuestModeModal() {
       const list = document.getElementById('guestModeChecklist');
       list.innerHTML = GUEST_MODE_TARGETS.map((item, idx) => `
-        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-cream-300 cursor-pointer hover:border-terracotta-500/50">
-          <input type="checkbox" class="guest-target-cb w-4 h-4 accent-terracotta-500" value="${idx}" ${idx < 2 ? 'checked' : ''} />
+        <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border border-cream-300 cursor-pointer">
+          <input type="checkbox" class="guest-target-cb w-4 h-4 accent-orange-600" value="${idx}" ${idx < 2 ? 'checked' : ''} />
           <span class="text-xs font-bold text-stone-700">${escapeHtml(item)}</span>
         </label>
       `).join('');
@@ -1877,16 +2938,14 @@
             context: 'after_coffee',
             date: today,
             time: '',
+            estMinutes: 10,
             done: false,
             doneAt: null
           });
         }
       });
 
-      state.guestMode = {
-        active: true,
-        endTimeMs: Date.now() + 30 * 60 * 1000
-      };
+      state.guestMode = { active: true, endTimeMs: Date.now() + 30 * 60 * 1000 };
       saveState();
       closeModal('guestModeModal');
       switchTab('hoje');
@@ -1942,7 +3001,7 @@
 
       banner.classList.remove('hidden');
       banner.innerHTML = `
-        <div class="bg-gradient-to-r from-terracotta-500 to-amberwarm-600 text-white rounded-2xl p-3.5 shadow-md flex items-center justify-between gap-3">
+        <div class="bg-terracotta-500 text-white rounded-2xl p-3.5 shadow-md flex items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
             <span class="text-2xl">🏃‍♀️</span>
             <div>
@@ -1954,9 +3013,7 @@
           </div>
           <div class="flex items-center gap-2">
             <span id="guestModeClock" class="font-mono font-extrabold text-lg bg-black/20 px-2.5 py-1 rounded-xl">${m}:${s}</span>
-            <button type="button" onclick="stopGuestMode()" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-white" title="Encerrar sprint">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
+            <button type="button" onclick="stopGuestMode()" class="px-2 py-1 rounded-xl bg-white/20 text-white font-bold text-xs">✕</button>
           </div>
         </div>
       `;
@@ -1970,13 +3027,19 @@
         .join('');
     }
 
+    function setTaskEstMinutes(mins) {
+      document.getElementById('taskEstMinutesInput').value = mins;
+    }
+
     function openNewTaskModal() {
       document.getElementById('taskModalTitle').textContent = 'Nova microtarefa';
       document.getElementById('editTaskId').value = '';
       document.getElementById('taskTitleInput').value = '';
       document.getElementById('taskDateInput').value = getTodayDateStr();
       document.getElementById('taskTimeInput').value = '';
-      document.querySelector('input[name="priority"][value="important"]').checked = true;
+      document.getElementById('taskEstMinutesInput').value = '';
+      const impRadio = document.querySelector('input[name="priority"][value="important"]');
+      if (impRadio) impRadio.checked = true;
       populateContextSelect('taskContextSelect', selectedContextFilter !== 'all' ? selectedContextFilter : 'after_coffee');
       openModal('taskModal');
       setTimeout(() => document.getElementById('taskTitleInput').focus(), 120);
@@ -1990,6 +3053,7 @@
       document.getElementById('taskTitleInput').value = task.title;
       document.getElementById('taskDateInput').value = task.date || getTodayDateStr();
       document.getElementById('taskTimeInput').value = task.time || '';
+      document.getElementById('taskEstMinutesInput').value = task.estMinutes || '';
       const radio = document.querySelector(`input[name="priority"][value="${task.priority}"]`);
       if (radio) radio.checked = true;
       populateContextSelect('taskContextSelect', task.context || 'after_coffee');
@@ -2005,6 +3069,8 @@
       const context = document.getElementById('taskContextSelect').value;
       const date = document.getElementById('taskDateInput').value || getTodayDateStr();
       const time = document.getElementById('taskTimeInput').value || '';
+      const rawEst = Number(document.getElementById('taskEstMinutesInput').value);
+      const estMinutes = rawEst > 0 ? Math.round(rawEst) : null;
 
       if (id) {
         const existing = state.tasks.find(t => t.id === id);
@@ -2014,6 +3080,7 @@
           existing.context = context;
           existing.date = date;
           existing.time = time;
+          existing.estMinutes = estMinutes;
         }
         dismissedSirenIds.delete(id);
       } else {
@@ -2024,6 +3091,7 @@
           context,
           date,
           time,
+          estMinutes,
           done: false,
           doneAt: null
         });
@@ -2032,7 +3100,7 @@
       saveState();
       closeModal('taskModal');
       renderAll();
-      showToast(time ? `Salvo! Aviso silencioso armado 30 min antes (${time}).` : 'Microtarefa adicionada!');
+      showToast(id ? '✏️ Microtarefa atualizada!' : (time ? `Salvo! Aviso silencioso armado 30 min antes (${time}).` : 'Microtarefa adicionada!'));
     }
 
     function openCustomContextModal() {
@@ -2113,6 +3181,10 @@
       const task = state.tasks.find(t => t.id === id);
       if (!task) return;
       document.getElementById('timerTaskNameInput').value = task.title;
+      if (task.estMinutes && task.estMinutes > 0) {
+        startSilentTimer(task.estMinutes);
+        return;
+      }
       openModal('timerSetupModal');
     }
 
@@ -2144,26 +3216,22 @@
       const clockEl = document.getElementById('runningTimerClock');
       const miniClockEl = document.getElementById('miniTimerClock');
       const subEl = document.getElementById('runningTimerSubLabel');
-      const boxEl = document.getElementById('runningTimerDisplayBox');
 
       let displayStr = '';
       if (silentTimerTargetSeconds === 0) {
         displayStr = formatMMSS(silentTimerSecondsElapsed);
         subEl.textContent = 'Tempo livre • 100% silencioso';
         clockEl.className = 'font-mono font-extrabold text-5xl text-stone-800 tracking-tight';
-        boxEl.className = 'py-6 rounded-3xl bg-white border border-cream-300';
       } else {
         const diff = silentTimerTargetSeconds - silentTimerSecondsElapsed;
         if (diff >= 0) {
           displayStr = formatMMSS(diff);
           subEl.textContent = 'Contagem regressiva silenciosa';
           clockEl.className = 'font-mono font-extrabold text-5xl text-sage-700 tracking-tight';
-          boxEl.className = 'py-6 rounded-3xl bg-sage-50/60 border border-sage-200';
         } else {
           displayStr = '-' + formatMMSS(Math.abs(diff));
           subEl.textContent = 'Passou da meta (sem bipe, siga no seu ritmo)';
           clockEl.className = 'font-mono font-extrabold text-5xl text-terracotta-600 tracking-tight';
-          boxEl.className = 'py-6 rounded-3xl bg-terracotta-50 border border-terracotta-500/30';
         }
       }
 
@@ -2197,6 +3265,7 @@
           context: 'after_coffee',
           date: getTodayDateStr(),
           time: '',
+          estMinutes: mins,
           done: true,
           doneAt: getNowTimeStr()
         });
@@ -2215,15 +3284,6 @@
       return `${m}:${s}`;
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
-    }
-
     function checkUpcomingReminders() {
       const today = getTodayDateStr();
       const now = new Date();
@@ -2233,9 +3293,7 @@
         if (task.done || !task.time || (task.date && task.date !== today)) return;
         const [hh, mm] = task.time.split(':').map(Number);
         if (Number.isNaN(hh) || Number.isNaN(mm)) return;
-        const taskMinutes = hh * 60 + mm;
-        const diff = taskMinutes - nowMinutes;
-
+        const diff = (hh * 60 + mm) - nowMinutes;
         const alertKey = `${task.id}_${today}_${task.time}`;
         if (diff > 0 && diff <= 30 && !triggeredAutoAlerts.has(alertKey)) {
           triggeredAutoAlerts.add(alertKey);
@@ -2266,7 +3324,6 @@
         const cap = window.Capacitor;
         if (!cap || !cap.Plugins || !cap.Plugins.LocalNotifications) return;
         const LocalNotifications = cap.Plugins.LocalNotifications;
-
         const pending = await LocalNotifications.getPending();
         if (pending && Array.isArray(pending.notifications) && pending.notifications.length > 0) {
           await LocalNotifications.cancel({ notifications: pending.notifications });
@@ -2274,7 +3331,6 @@
 
         const nowMs = Date.now();
         const toSchedule = [];
-
         state.tasks.forEach((task, idx) => {
           if (task.done || !task.time) return;
           const dateStr = task.date || getTodayDateStr();
@@ -2296,21 +3352,79 @@
           }
         });
 
+        ensureHeartReminders();
+        const activeHearts = state.heartReminders.filter(r => r.active);
+        const daySlots = [10, 15, 20];
+        let heartNotifId = 5000;
+        const baseNow = new Date();
+
+        activeHearts.forEach((hr) => {
+          const count = Math.min(3, Math.max(1, hr.timesPerDay || 1));
+          for (let s = 0; s < count; s++) {
+            const targetHour = daySlots[s % daySlots.length];
+            const schedDate = new Date(baseNow.getFullYear(), baseNow.getMonth(), baseNow.getDate(), targetHour, 15, 0);
+            if (schedDate.getTime() <= nowMs) {
+              schedDate.setDate(schedDate.getDate() + 1);
+            }
+            toSchedule.push({
+              id: heartNotifId++,
+              title: '💛 Pausa do Coração',
+              body: hr.text,
+              channelId: 'rotina_silenciosa',
+              schedule: { at: schedDate, allowWhileIdle: true }
+            });
+          }
+        });
+
+        ensureWaterState();
+        const waterStepMin = Number(state.water.reminderIntervalMin) || 0;
+        if (waterStepMin > 0) {
+          let waterNotifId = 7000;
+          for (let dOffset = 0; dOffset <= 1; dOffset++) {
+            const targetDay = new Date(baseNow.getFullYear(), baseNow.getMonth(), baseNow.getDate() + dOffset);
+            for (let minsOfDay = 8 * 60; minsOfDay <= 21 * 60; minsOfDay += waterStepMin) {
+              const h = Math.floor(minsOfDay / 60);
+              const m = minsOfDay % 60;
+              const schedDate = new Date(targetDay.getFullYear(), targetDay.getMonth(), targetDay.getDate(), h, m, 0);
+              if (schedDate.getTime() > nowMs) {
+                toSchedule.push({
+                  id: waterNotifId++,
+                  title: '💧 Hora de beber água',
+                  body: `Meta de hoje: ${state.water.goalMl} ml. Dê uns goles agora sem pressa!`,
+                  channelId: 'rotina_silenciosa',
+                  schedule: { at: schedDate, allowWhileIdle: true }
+                });
+              }
+            }
+          }
+        }
+
         if (toSchedule.length > 0) {
           await LocalNotifications.schedule({ notifications: toSchedule });
         }
       } catch (e) {}
     }
 
+    function checkShortcutBootMode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const hash = window.location.hash || '';
+        if (params.get('tab') === 'notas' || hash.includes('notas')) {
+          enterDistractionFreeNotes();
+        }
+      } catch (e) {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderAll();
+      checkShortcutBootMode();
       startGuestModeTicker();
       checkUpcomingReminders();
       setInterval(checkUpcomingReminders, 30000);
 
       window.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          ['taskModal', 'postponeModal', 'timerSetupModal', 'timerRunningModal', 'customContextModal', 'guestModeModal', 'reelsShakeOverlayModal', 'cloudAccountModal']
+          ['waterSettingsModal', 'fullWeekMenuModal', 'quickPickCatalogModal', 'taskModal', 'postponeModal', 'timerSetupModal', 'timerRunningModal', 'customContextModal', 'guestModeModal', 'reelsShakeOverlayModal', 'cloudAccountModal']
             .forEach(closeModal);
         }
       });
@@ -2328,7 +3442,7 @@
           const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
           if (saved && typeof saved === 'object') {
             Object.assign(state, saved);
-            if (typeof renderAll === 'function') renderAll();
+            renderAll();
           }
         } catch (e) {}
       };
